@@ -348,6 +348,8 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .pie-band .sstats b{color:#073b4c}
 .pie-band .sstats span{color:#3d3110}
 .pie-band .btn.ghost{color:#073b4c}
+.stars{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--soft)}
+.stars b{font-size:17px;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,#ffb703 var(--p),var(--line) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -529,7 +531,7 @@ const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q
 const tt=q=>"https://www.tiktok.com/search?q="+encodeURIComponent(q);
 const gi=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q);
 const R=[
-{id:"royalton",name:"Royalton Negril",where:"Negril, Jamaica",pp:2103.61,total:14725.30,f:JM,ns:525.63,nsOut:"Tue 9:20am O'Hare, nonstop, land Montego Bay 1:27pm (AA 975)",
+{id:"royalton",stars:4,name:"Royalton Negril",where:"Negril, Jamaica",pp:2103.61,total:14725.30,f:JM,ns:525.63,nsOut:"Tue 9:20am O'Hare, nonstop, land Montego Bay 1:27pm (AA 975)",
  q:"Royalton Negril",site:"https://www.marriott.com/en-us/hotels/mbjrn-royalton-negril-an-autograph-collection-all-inclusive-resort/photos/",
  sc:{sky:["#ff5d7e","#ffc46b"],sea:["#1fb3b0","#0a6f7a"],bldg:"#f6ebde",sun:"#fff1a8",mode:"day",stage:1},
  chips:["Swim-up bar","Nightly shows","Seven Mile Beach"],
@@ -541,7 +543,7 @@ const R=[
  food:[["hot","About 8 restaurants, no reservations needed."],["","Zen: teppanyaki, chefs cook at your table."],["","Grazie (Italian) and Armadillo (Caribbean), plus a café and a snack bar."]],
  pool:[["hot","Pools with a swim-up bar and cabanas on the beach."],["","Snorkeling, kayaking and paddleboarding."],["","Tennis and a fitness center."]],
  note:"The Diamond Club beach bar is only for guests who pay for the Diamond Club upgrade."},
-{id:"occidental-punta-cana",name:"Occidental Punta Cana",where:"Bávaro, Punta Cana",pp:1804.43,total:12630.99,f:DR,
+{id:"occidental-punta-cana",stars:3,name:"Occidental Punta Cana",where:"Bávaro, Punta Cana",pp:1804.43,total:12630.99,f:DR,
  q:"Occidental Punta Cana",site:"https://www.barcelo.com/en-us/occidental-punta-cana/",
  sc:{sky:["#2aa8e0","#c4ecff"],sea:["#22c3c0","#0a7c8a"],bldg:"#ffffff",sun:"#fff6c2",mode:"day",club:1},
  chips:["Nightclub","Swim-up bar","Cheapest"],
@@ -552,7 +554,7 @@ const R=[
  drinks:[["hot","About 10 bars, including a swim-up bar."],["","All drinks included. Some guests said the drink list was limited."]],
  food:[["hot","11 places to eat: 2 buffets, 7 specialty restaurants, 2 snack bars."]],
  pool:[["hot","3 outdoor pools set in gardens by the beach."],["","Kayaks and boogie boards, tennis, gym, spa."]]},
-{id:"occidental-caribe",name:"Occidental Caribe",where:"Punta Cana",pp:1814.55,total:12701.82,f:DR,
+{id:"occidental-caribe",stars:3,name:"Occidental Caribe",where:"Punta Cana",pp:1814.55,total:12701.82,f:DR,
  q:"Occidental Caribe Punta Cana",site:"https://www.barcelo.com/en-us/occidental-caribe/",
  sc:{sky:["#1d3c6e","#ff8a5b"],sea:["#1a8fa0","#0a4f66"],bldg:"#efe2d2",sun:"#ffd25a",mode:"dusk",club:1,casino:1},
  chips:["Disco till late","Casino","Beach bar till dawn"],
@@ -563,7 +565,7 @@ const R=[
  drinks:[["hot","About 8 bars: two lobby bars, a sports bar with pool tables, the beach bar, and swim-up bars at the pools."]],
  food:[["hot","7 to 8 themed restaurants, including La Hacienda (Mexican)."]],
  pool:[["hot","2 to 3 pools, plus a kids pool with a slide."],["","Beachside trapeze, rock wall, kayaks, marina, spa, gym and game room."]]},
-{id:"barcelo",name:"Barceló Bávaro Palace",where:"Bávaro, Punta Cana",pp:1883.92,total:13187.41,f:DR,
+{id:"barcelo",stars:4,name:"Barceló Bávaro Palace",where:"Bávaro, Punta Cana",pp:1883.92,total:13187.41,f:DR,
  q:"Barcelo Bavaro Palace",site:"https://www.barcelo.com/en-us/barcelo-bavaro-palace/",
  sc:{sky:["#061a33","#1d4a7a"],sea:["#0f5a78","#062f45"],bldg:"#e9e2d6",sun:"#fff4d6",mode:"night",club:1,casino:1},
  chips:["2 nightclubs","24-hour casino","Water park"],
@@ -574,7 +576,7 @@ const R=[
  drinks:[["hot","Up to 14 bars across the resort, depending on the listing."],["","All food and drinks included."]],
  food:[["hot","7 to 11 restaurants: Japanese, Italian, Mexican and more."],["","La Comedie (French) costs extra unless you book the Premium Level."]],
  pool:[["hot","4 pools: semi-Olympic, adults-only, kids, plus a water park with a slide."],["","Golf course, escape room and U-Spa."]]},
-{id:"catalonia",name:"Catalonia Punta Cana",where:"Cabeza de Toro, Punta Cana",pp:1960.90,total:13726.28,f:DR,
+{id:"catalonia",stars:4,name:"Catalonia Punta Cana",where:"Cabeza de Toro, Punta Cana",pp:1960.90,total:13726.28,f:DR,
  q:"Catalonia Punta Cana",site:"https://www.cataloniahotels.com/en/hotel/catalonia-punta-cana",
  sc:{sky:["#ff9f43","#ffe08a"],sea:["#25b7b4","#0b7385"],bldg:"#fff4e6",sun:"#fffbe0",mode:"day",club:1,casino:1},
  chips:["Disco","Casino","Swim-up bar"],
@@ -585,7 +587,7 @@ const R=[
  drinks:[["hot","5 bars, 2 beach bars, a pool bar and a swim-up bar."]],
  food:[["hot","8 to 9 restaurants: Mikado (Japanese), Toscana (Italian), Brettonne, Terrace Tapas & Lounge."],["","Plus a café and a snack bar."]],
  pool:[["hot","Pool, kids pool and a private beach."],["","Golf, spa, gym."]]},
-{id:"royalton-splash",name:"Royalton Splash Punta Cana",where:"Arena Gorda, Punta Cana",pp:2073.00,total:14510.98,f:DR,
+{id:"royalton-splash",stars:3.5,name:"Royalton Splash Punta Cana",where:"Arena Gorda, Punta Cana",pp:2073.00,total:14510.98,f:DR,
  q:"Royalton Splash Punta Cana",site:"https://www.royaltonresorts.com/resorts/splash-punta-cana-resort-spa",
  ride:"About 25 minutes by road from Punta Cana airport",
  sc:{sky:["#2aa8e0","#c4ecff"],sea:["#22c3c0","#0a7c8a"],bldg:"#ffffff",sun:"#fff6c2",mode:"day",casino:1},
@@ -598,7 +600,7 @@ const R=[
  food:[["hot","7 restaurants, plus some next door at Royalton Punta Cana."],["","Bella Cucina (Italian), Mexicana Cantina, Under the Sea, Score Sports Bar."],["","Selections buffet, Beans Café and Bites snack bar."]],
  pool:[["hot","The water park: tall slides, tube slides and splash pools."],["","Several pools with pool bars."],["","Beach is shared with Royalton Punta Cana."]],
  note:"Most guests are families with young kids. Some bars and restaurants are on the Royalton Punta Cana side."},
-{id:"royalton-bavaro",name:"Royalton Bávaro",where:"Bávaro, Punta Cana",pp:2112.55,total:14787.87,f:DR,
+{id:"royalton-bavaro",stars:4,name:"Royalton Bávaro",where:"Bávaro, Punta Cana",pp:2112.55,total:14787.87,f:DR,
  q:"Royalton Bavaro Resort",site:"https://www.royaltonresorts.com/resorts/bavaro",
  ride:"About 26 minutes by road from Punta Cana airport",
  sc:{sky:["#2aa8e0","#c4ecff"],sea:["#1fc0c8","#0a7c8a"],bldg:"#f6ebde",sun:"#fff1a8",mode:"day",stage:1},
@@ -611,7 +613,7 @@ const R=[
  food:[["hot","8 restaurants, no reservations needed."],["","Rio Brazilian grill, Hunter Steakhouse, Zen teppanyaki, Grazie (Italian)."],["","Score Sports Bar, a pizza grill and Chef2Go for quick bites."]],
  pool:[["hot","5 pools, the lazy river and the FlowRider surf wave."],["","Beach on Bávaro with loungers and palms."],["","Gym, Royalton Fit classes and the Royal Spa."]],
  note:"The resort's tagline mentions a casino, but no casino is listed on its own pages. Treat it as no casino."},
-{id:"royalton-pc",name:"Royalton Punta Cana",where:"Arena Gorda, Punta Cana",pp:2229.22,total:15604.56,f:DR,
+{id:"royalton-pc",stars:4,name:"Royalton Punta Cana",where:"Arena Gorda, Punta Cana",pp:2229.22,total:15604.56,f:DR,
  q:"Royalton Punta Cana Resort & Casino",site:"https://www.royaltonresorts.com/resorts/punta-cana-resort-casino",
  ride:"About 25 minutes by road from Punta Cana airport",
  sc:{sky:["#1d3c6e","#ff8a5b"],sea:["#1a9fb0","#0a5a70"],bldg:"#f3ece2",sun:"#ffd25a",mode:"dusk",club:1,casino:1},
@@ -624,7 +626,7 @@ const R=[
  food:[["hot","11 restaurants, including some at Royalton Splash next door."],["","Zen teppanyaki, Hunter Steakhouse, Grazie (Italian), Jade (Asian), Mexicana Cantina."],["","Score Sports Bar & Lounge for burgers and games."]],
  pool:[["hot","Pools and a swim-up bar, plus the big water park at Royalton Splash."],["","Beach on Arena Gorda with cabanas you can pay for."],["","Gym, tennis and the Royal Spa."]],
  note:"Royalton Splash and Royalton Punta Cana share some restaurants and bars, so check which side each one is on."},
-{id:"royalton-bw",name:"Royalton Blue Waters",where:"Trelawny, near Montego Bay, Jamaica",pp:2329.85,total:16308.97,f:JM,
+{id:"royalton-bw",stars:4,name:"Royalton Blue Waters",where:"Trelawny, near Montego Bay, Jamaica",pp:2329.85,total:16308.97,f:JM,
  q:"Royalton Blue Waters Montego Bay",site:"https://www.royaltonresorts.com/resorts/blue-waters",
  ride:"About 35 to 40 minutes by road from Montego Bay airport",
  sc:{sky:["#ff5d7e","#ffc46b"],sea:["#1fb3b0","#0a6f7a"],bldg:"#f4f1ec",sun:"#fff1a8",mode:"day",stage:1},
@@ -637,7 +639,7 @@ const R=[
  food:[["hot","9 restaurants on the resort's page."],["","Taj (Indian), Zen teppanyaki and sushi, Hunter Steakhouse, Grazie (Italian)."],["","Jerk Hut for Jamaican snacks and Score Sports Bar."]],
  pool:[["hot","Long infinity pool right on the beach."],["","Lazy river and a water park with slides."],["","Snorkeling, kayaks, gym and the Royal Spa."]],
  note:"The resort page says 9 restaurants but lists 8 by name plus a paid Chef's Table."},
-{id:"zel",name:"Zel Punta Cana",where:"Bávaro, Punta Cana",pp:2403.95,total:16827.63,f:DR,
+{id:"zel",stars:4.5,name:"Zel Punta Cana",where:"Bávaro, Punta Cana",pp:2403.95,total:16827.63,f:DR,
  q:"Zel Punta Cana",site:"https://www.melia.com/en/hotels/dominican-republic/punta-cana/zel-punta-cana",
  ride:"Short ride from Punta Cana airport",
  sc:{sky:["#f7a35c","#fde2b8"],sea:["#2bb6c4","#0b7a88"],bldg:"#fbf7f0",sun:"#fff1c4",mode:"day"},
@@ -749,12 +751,13 @@ function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
 const gphotos=o=>`<a class="realph" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(o.name+" "+o.where)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>More photos on Google</a>`;
 const credits=o=>{const c=SRC[o.id];return gphotos(o)+(c?`<p class="small">Photos from the official <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} website</a>. Swipe the photo for more.</p>`:"")};
 /* resort cards */
+const starTag=(o,long)=>o.stars?`<span class="stars" aria-label="${o.stars} out of 5 stars"><b style="--p:${o.stars/5*100}%" aria-hidden="true">★★★★★</b>${o.stars}-star${long?" hotel (AA Vacations rating)":""}</span>`:"";
 function renderPicks(){
  $("picks").innerHTML=R.map(o=>{
-  const over=o.pp>BUDGET,w=Math.min(100,o.pp/2400*100),b=BUDGET/2400*100;
+  const over=o.pp>BUDGET,w=Math.min(100,o.pp/2600*100),b=BUDGET/2600*100;
   return `<button class="pick ${o.id===S.pick?"ours":""}" type="button" data-id="${o.id}" aria-label="Open ${esc(o.name)}">
   <div class="mini">${cover(o)}${o.id===S.pick?'<span class="badge">Our pick</span>':""}</div>
-  <div class="txt"><span class="where">${esc(o.where)}</span><span class="ai">All-inclusive</span><h3>${esc(o.name)}</h3>
+  <div class="txt"><span class="where">${esc(o.where)}</span><span class="ai">All-inclusive</span><h3>${esc(o.name)}</h3>${starTag(o)}
   <span class="pp">${money(o.pp)}<small> each</small></span>
   <span class="bar"><i class="${over?"over":""}" style="width:${w}%"></i><u style="left:${b}%"></u></span>
   <span class="tag ${over?"no":"ok"}">${money(Math.abs(o.pp-BUDGET))} ${over?"over":"under"}</span>
@@ -795,7 +798,7 @@ function renderSheet(){
   <button class="x" type="button" id="sx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>
   ${phs(o).length>1?`<button class="nav prev" type="button" id="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><button class="nav next" type="button" id="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>`:""}
   <div class="rnav"><button type="button" id="sprev" aria-label="Previous resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><span>Resort ${i+1} of ${R.length}</span><button type="button" id="snext" aria-label="Next resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button></div></div>
-  <div class="shead"><span class="where">${esc(o.where)}</span><h2 id="stitle">${esc(o.name)}</h2>
+  <div class="shead"><span class="where">${esc(o.where)}</span><h2 id="stitle">${esc(o.name)}</h2>${starTag(o,1)}
   <p class="lede" style="margin-top:8px">${esc(o.vibe)}</p>${credits(o)}
   <div class="row"><span class="pill ai2">All-inclusive</span><span class="pill p">${money(o.pp)} each</span><span class="pill ${o.pp>BUDGET?"over":"o"}">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
   <div class="stats">${o.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
