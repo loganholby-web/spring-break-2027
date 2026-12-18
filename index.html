@@ -301,6 +301,27 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* hide the AnswerAI extension's image button, it covers the photo arrows */
 .orca-img-hover-root{display:none!important}
+.iq-band{background:var(--sand)}
+.iqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px;margin-top:22px}
+.iq{background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:hidden;display:grid}
+.iq .ph{position:relative;aspect-ratio:4/5;max-height:420px;overflow:hidden;background:#0a3140}
+.iq .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.iq .cert{position:absolute;right:12px;bottom:14px;rotate:-12deg;border:4px solid var(--hib);color:var(--hib);background:rgba(255,255,255,.92);border-radius:10px;padding:4px 12px;font:800 15px/1.1 "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center;opacity:0;scale:2.4}
+.iq.go .cert{animation:certin .45s cubic-bezier(.2,1.6,.4,1) 1.5s forwards}
+@keyframes certin{to{opacity:1;scale:1}}
+.iq .tx{padding:16px 18px 20px;display:grid;gap:8px}
+.iq h3{font-size:22px}
+.iq .score{display:flex;align-items:baseline;gap:10px}
+.iq .score span{font-weight:700;color:var(--soft);font-size:15px}
+.iq .score b{font:64px/1 Shrikhand,cursive;color:var(--hib);font-variant-numeric:tabular-nums}
+.iq .meter{position:relative;height:16px;border-radius:999px;background:var(--line);margin:22px 0 4px}
+.iq .meter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--hib);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.iq .meter em{position:absolute;top:-22px;translate:-50% 0;font-style:normal;font-size:12px;font-weight:700;color:var(--soft);white-space:nowrap}
+.iq .meter em::after{content:"";position:absolute;left:50%;top:20px;width:3px;height:20px;background:var(--ink);opacity:.55}
+.iq .note{color:var(--soft)}
+.iq .rt{justify-self:start;margin-top:4px;color:var(--ink)}
+.iq .rmsg{min-height:1.5em;font-weight:700;color:var(--hib)}
+.iq-band .fine{margin-top:14px;font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -400,6 +421,26 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 </div>
 <div class="sstats"><div><b id="sn">0</b><span>sprays on this phone</span></div><div><b id="sw">0%</b><span>tank full</span></div><div><b id="sd">0</b><span>times dunked</span></div></div>
 <div class="ctrls"><button class="btn sun" type="button" id="scopy">Copy score for Snapchat</button><button class="btn ghost" type="button" id="ssound" aria-pressed="true">Sound on</button></div>
+</div>
+</section>
+
+<section class="band iq-band" id="iq">
+<div class="wrap">
+<h2>Official IQ results</h2>
+<p class="lede">We had two of the crew tested before the trip. Both results came back under 30.</p>
+<div class="iqs">
+<article class="iq" data-iq="27" data-who="Nino"><div class="ph"><img src="nino.webp" alt="Nino" loading="lazy"><div class="cert">Certified<br>under 30</div></div>
+<div class="tx"><h3>Nino</h3><div class="score"><b>0</b><span>IQ</span></div>
+<div class="meter" aria-hidden="true"><i></i><em style="left:62.5%">Average person: 100</em></div>
+<p class="note">Lowest score in the group. Took the test twice and scored lower the second time.</p>
+<button class="btn ghost rt" type="button">Retest Nino</button><p class="rmsg" aria-live="polite"></p></div></article>
+<article class="iq" data-iq="29" data-who="Shane"><div class="ph"><img src="shane.jpg" alt="Shane" loading="lazy"><div class="cert">Certified<br>under 30</div></div>
+<div class="tx"><h3>Shane</h3><div class="score"><b>0</b><span>IQ</span></div>
+<div class="meter" aria-hidden="true"><i></i><em style="left:62.5%">Average person: 100</em></div>
+<p class="note" id="shanenote">Didn't believe flights plus 4 nights all-inclusive could cost this little. It's real, Shane. Scroll up.</p>
+<button class="btn ghost rt" type="button">Retest Shane</button><p class="rmsg" aria-live="polite"></p></div></article>
+</div>
+<p class="fine">A joke. Nino and Shane both said we could put it on here.</p>
 </div>
 </section>
 
@@ -845,6 +886,22 @@ function renderDays(){
 function prog(){const d=TODO.filter(t=>S.done[t[0]]).length;$("bar").style.width=(d/TODO.length*100)+"%";$("progtxt").textContent=d===TODO.length?"All done. Pack your bags.":`${d} of ${TODO.length} done`}
 function renderTodo(){$("todolist").innerHTML=TODO.map(t=>`<li><label for="c-${t[0]}"><input type="checkbox" id="c-${t[0]}" data-k="${t[0]}" ${S.done[t[0]]?"checked":""}><span><b>${esc(t[1])}</b><span>${esc(t[2])}</span></span></label></li>`).join("");prog()}
 $("todolist").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;S.done[k]=e.target.checked;save();prog();if(e.target.checked){const r=e.target.getBoundingClientRect();burst(r.left+12,r.top+12)}});
+
+/* IQ results */
+{
+ const lows=["Somehow lower.","Lower again. Impressive.","The test asked us to stop.","Still dropping.","New record low."];
+ const show=(c,n,fast)=>{const b=c.querySelector(".score b"),m=c.querySelector(".meter i");m.style.width=(n/160*100)+"%";
+  if(reduce||fast===0){b.textContent=n;return}const from=+b.textContent||0,t0=performance.now(),d=1300;
+  const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);b.textContent=Math.round(from+(n-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+ const cards=[...document.querySelectorAll(".iq")];
+ const sn=$("shanenote");const cheap=Math.min(...R.map(r=>r.pp));sn.textContent=`Didn't believe flights plus 4 nights all-inclusive could cost ${money(cheap)}. It's real, Shane. Scroll up.`;
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;c.classList.add("go");setTimeout(()=>show(c,+c.dataset.iq),reduce?0:600);io.unobserve(c)}}),{threshold:.35});
+ cards.forEach(c=>{io.observe(c);let tries=0;const btn=c.querySelector(".rt"),msg=c.querySelector(".rmsg");
+  btn.addEventListener("click",()=>{tries++;const cur=+c.dataset.iq,next=Math.max(9,cur-1-Math.floor(Math.random()*3));c.dataset.iq=next;
+   const b=c.querySelector(".score b");if(!reduce){b.textContent=Math.min(140,cur+90);}show(c,next);
+   msg.textContent=next===9?"The test machine refused to go lower.":`Retest ${tries+1}: ${lows[(tries-1)%lows.length]}`;
+   if(next===9)btn.disabled=true})});
+}
 
 const today=new Date();today.setHours(0,0,0,0);
 $("days").textContent=Math.max(0,Math.round((new Date(2027,2,23)-today)/864e5));
