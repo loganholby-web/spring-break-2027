@@ -65,20 +65,6 @@ button{font:inherit;color:inherit}
 .hib{position:absolute;pointer-events:none}
 @keyframes bob{50%{transform:translateY(4px)}}
 
-const CW="https://commons.wikimedia.org/wiki/File:";
-const PH={
-royalton:[["royalton-1","Royalton Negril over Bloody Bay","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(4).jpg"],["royalton-2","The view from a Royalton Negril balcony","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(5).jpg"],["royalton-3","The clear water of Bloody Bay, by the resort","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(1).jpg"]],
-"occidental-punta-cana":[["occpc-1","Bávaro Beach, the beach this resort is on","Hans Buch","public domain","Playa_Bavaro_310.jpg"],["occpc-2","Party catamarans off Bávaro Beach","Hans Buch","public domain","Playa_Bavaro_142.jpg"],["occpc-3","Palapas on a Punta Cana beach","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(4).jpg"]],
-"occidental-caribe":[["occcar-1","Turquoise water on a Punta Cana beach","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(6).jpg"],["occcar-2","Punta Cana beach in the afternoon","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(3).jpg"],["occcar-3","Bávaro Beach","Hans Buch","public domain","Playa_Bavaro_293.jpg"]],
-barcelo:[["barcelo-1","Pool and hotel at the Barceló Bávaro resort","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio_-_Cid_Penteado_Jr.jpg"],["barcelo-2","Pool with a palapa bar","Cid Penteado Jr","CC BY-SA 3.0","PUNTA_CANA,_REPUBLICA_DOMINICANA,_BARCELO_BAVARO_HOTEL_-_panoramio_(4).jpg"],["barcelo-3","Palapa bar by the beach","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio.jpg"],["barcelo-4","The sea by Barceló Bávaro Palace","Сергей Марцынюк","CC BY-SA 3.0","Sea_cerca_del_Barcelo_Bavaro_Palace_Deluxe_-_panoramio.jpg"]],
-catalonia:[["catalonia-1","Cabeza de Toro beach, where the resort is","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_1.jpg"],["catalonia-2","The water at Cabeza de Toro","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_2.jpg"]]
-};
-const BEACH={"occidental-punta-cana":1,"occidental-caribe":1,catalonia:1};
-const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1],by:a[2],lic:a[3],page:CW+a[4]}));
-const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">${BEACH[o.id]?'<span class="beachtag">Its beach</span>':""}`:scene(o,1)};
-function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
- return `<div class="gal">${ps.map((p,i)=>`<figure><img src="${p.f}" alt="${esc(p.cap)}" ${i?'loading="lazy"':""}><figcaption>${ps.length>1?`${i+1}/${ps.length} &middot; `:""}${esc(p.cap)}</figcaption></figure>`).join("")}</div>`}
-const credits=o=>{const ps=phs(o);return ps.length?`<p class="small">Photos from Wikimedia Commons: ${ps.map(p=>`<a href="${p.page}">${esc(p.by)}</a> (${esc(p.lic)})`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. ${BEACH[o.id]?"There are no free photos of this resort itself, so these show its beach. Tap Photos &amp; videos for the resort's own pictures. ":""}Swipe the photo for more.</p>`:""};
 /* resort cards */
 .picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px;margin-top:22px}
 .pick{appearance:none;text-align:left;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:0;overflow:hidden;display:grid;align-content:start;transition:transform .2s,border-color .2s,box-shadow .2s}
@@ -553,6 +539,20 @@ function scene(o,small){
  return g+"</svg>";
 }
 
+const CW="https://commons.wikimedia.org/wiki/File:";
+const PH={
+royalton:[["royalton-1","Royalton Negril over Bloody Bay","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(4).jpg"],["royalton-2","The view from a Royalton Negril balcony","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(5).jpg"],["royalton-3","The clear water of Bloody Bay, by the resort","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(1).jpg"]],
+"occidental-punta-cana":[["occpc-1","Bávaro Beach, the beach this resort is on","Hans Buch","public domain","Playa_Bavaro_310.jpg"],["occpc-2","Party catamarans off Bávaro Beach","Hans Buch","public domain","Playa_Bavaro_142.jpg"],["occpc-3","Palapas on a Punta Cana beach","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(4).jpg"]],
+"occidental-caribe":[["occcar-1","Turquoise water on a Punta Cana beach","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(6).jpg"],["occcar-2","Punta Cana beach in the afternoon","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(3).jpg"],["occcar-3","Bávaro Beach","Hans Buch","public domain","Playa_Bavaro_293.jpg"]],
+barcelo:[["barcelo-1","Pool and hotel at the Barceló Bávaro resort","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio_-_Cid_Penteado_Jr.jpg"],["barcelo-2","Pool with a palapa bar","Cid Penteado Jr","CC BY-SA 3.0","PUNTA_CANA,_REPUBLICA_DOMINICANA,_BARCELO_BAVARO_HOTEL_-_panoramio_(4).jpg"],["barcelo-3","Palapa bar by the beach","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio.jpg"],["barcelo-4","The sea by Barceló Bávaro Palace","Сергей Марцынюк","CC BY-SA 3.0","Sea_cerca_del_Barcelo_Bavaro_Palace_Deluxe_-_panoramio.jpg"]],
+catalonia:[["catalonia-1","Cabeza de Toro beach, where the resort is","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_1.jpg"],["catalonia-2","The water at Cabeza de Toro","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_2.jpg"]]
+};
+const BEACH={"occidental-punta-cana":1,"occidental-caribe":1,catalonia:1};
+const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1],by:a[2],lic:a[3],page:CW+a[4]}));
+const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">${BEACH[o.id]?'<span class="beachtag">Its beach</span>':""}`:scene(o,1)};
+function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
+ return `<div class="gal">${ps.map((p,i)=>`<figure><img src="${p.f}" alt="${esc(p.cap)}" ${i?'loading="lazy"':""}><figcaption>${ps.length>1?`${i+1}/${ps.length} &middot; `:""}${esc(p.cap)}</figcaption></figure>`).join("")}</div>`}
+const credits=o=>{const ps=phs(o);return ps.length?`<p class="small">Photos from Wikimedia Commons: ${ps.map(p=>`<a href="${p.page}">${esc(p.by)}</a> (${esc(p.lic)})`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. ${BEACH[o.id]?"There are no free photos of this resort itself, so these show its beach. Tap Photos &amp; videos for the resort's own pictures. ":""}Swipe the photo for more.</p>`:""};
 /* resort cards */
 function renderPicks(){
  $("picks").innerHTML=R.map(o=>{
