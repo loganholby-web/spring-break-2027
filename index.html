@@ -172,7 +172,7 @@ button{font:inherit;color:inherit}
 .face.wet .mask,.face.wet .snork,.face.wet .hatduck{opacity:1;transform:none}
 .face.wet .hatduck{animation:hatbob 1s ease-in-out infinite .4s}
 @keyframes hatbob{50%{translate:0 -4px;rotate:-4deg}}
-.blub{position:absolute;z-index:6;font:22px/1 Shrikhand,cursive;color:#cdf6ff;text-shadow:0 2px 0 #0a6e8f;pointer-events:none;animation:blub 1.3s ease-out forwards}
+.blub{position:absolute;z-index:6;font:30px/1 Shrikhand,cursive;color:#cdf6ff;text-shadow:0 2px 0 #0a6e8f;pointer-events:none;animation:blub 1.3s ease-out forwards}
 @keyframes blub{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1;transform:translateY(-14px) scale(1.1)}100%{opacity:0;transform:translateY(-90px) scale(1) rotate(-8deg)}}
 .stamp{position:absolute;left:50%;top:42%;z-index:8;translate:-50% -50%;rotate:-11deg;border:5px solid #e0234e;border-radius:12px;background:rgba(255,255,255,.94);color:#e0234e;font:800 clamp(24px,6.4vw,38px)/1.05 "DM Sans",system-ui,sans-serif;letter-spacing:.02em;text-align:center;padding:8px 16px 10px;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 8px 0 rgba(0,0,0,.25)}
 .stamp small{display:block;font-size:.42em;letter-spacing:.14em;text-transform:uppercase;color:#7a1c33;margin-bottom:2px}
@@ -188,7 +188,7 @@ button{font:inherit;color:inherit}
 .combo.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.3);opacity:1}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
 .dunk{position:absolute;inset:0;display:grid;place-items:center;z-index:7;pointer-events:none;font:clamp(48px,11vw,96px)/1 Shrikhand,cursive;color:#fff;text-shadow:0 6px 0 #ff3d6e,0 10px 30px rgba(0,0,0,.4);opacity:0;transform:scale(.2) rotate(-12deg)}
-.dunk.on{animation:dunkin 2s cubic-bezier(.2,1.5,.4,1) forwards}
+.dunk.on{animation:dunkin 1.2s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes dunkin{0%{opacity:0;transform:scale(.2) rotate(-12deg)}20%{opacity:1;transform:scale(1.1) rotate(-6deg)}80%{opacity:1;transform:scale(1) rotate(-6deg)}100%{opacity:0;transform:scale(1.4) rotate(-6deg)}}
 .gun{position:absolute;width:150px;height:80px;z-index:6;transform-origin:28px 50px;pointer-events:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
 .gun.kick{animation:kick .12s}
@@ -796,19 +796,19 @@ function dunk(){if(dunking)return;dunking=true;S.sd++;save();tone("dunk");$("bub
  const T=(ms,f)=>setTimeout(f,reduce?Math.min(ms,300):ms);
  if(!reduce){
   booth.animate([{translate:"0 0"},{translate:"-9px 4px"},{translate:"8px -3px"},{translate:"-6px 2px"},{translate:"4px 0"},{translate:"0 0"}],{duration:450});
-  face.animate([{transform:"none",offset:0},{transform:"translateY(-7%) scale(1.04)",offset:.07},{transform:"translateY(82%) rotate(-16deg)",offset:.17},{transform:"translateY(70%) rotate(9deg)",offset:.32},{transform:"translateY(79%) rotate(-7deg)",offset:.47},{transform:"translateY(74%) rotate(5deg)",offset:.6},{transform:"translateY(-12%) rotate(-4deg)",offset:.76},{transform:"translateY(5%) rotate(2deg)",offset:.86},{transform:"none",offset:1}],{duration:2500,easing:"ease-in-out"});
+  face.animate([{transform:"none",offset:0},{transform:"translateY(-7%) scale(1.04)",offset:.07},{transform:"translateY(82%) rotate(-16deg)",offset:.17},{transform:"translateY(70%) rotate(9deg)",offset:.32},{transform:"translateY(79%) rotate(-7deg)",offset:.47},{transform:"translateY(74%) rotate(5deg)",offset:.6},{transform:"translateY(-12%) rotate(-4deg)",offset:.76},{transform:"translateY(5%) rotate(2deg)",offset:.86},{transform:"none",offset:1}],{duration:2700,easing:"ease-in-out"});
   for(let i=0;i<70;i++)drops.push({x:px+pw*(.15+Math.random()*.7),y:py+8,vx:(Math.random()-.5)*9,vy:-5-Math.random()*9,g:.4,t:0,T:45,r:2+Math.random()*5});
   for(let i=0;i<40;i++)drops.push({x:px+Math.random()*pw,y:py+pw-10,vx:(Math.random()-.5)*2,vy:-1-Math.random()*3,g:-.02,t:0,T:70,r:2+Math.random()*6,bub:1});
   if(!sraf)sraf=requestAnimationFrame(stick);
-  ["blub","blub","blub!!"].forEach((w,k)=>T(450+k*330,()=>{const b=document.createElement("span");b.className="blub";b.textContent=w;b.style.left=(px+pw*(.3+k*.18))+"px";b.style.top=(py+pw*.62)+"px";booth.appendChild(b);tone("bloop");setTimeout(()=>b.remove(),1300)}));
+  ["blub","blub","blub!!"].forEach((w,k)=>T(1000+k*260,()=>{const b=document.createElement("span");b.className="blub";b.textContent=w;b.style.left=(px+pw*(.3+k*.18))+"px";b.style.top=(py+pw*.62)+"px";booth.appendChild(b);tone("bloop");setTimeout(()=>b.remove(),1300)}));
  }else burst(br.left+br.width/2,Math.max(80,br.top+br.height*.4));
- T(1350,()=>{const st=lvl,t0=performance.now();(function dr(){const k=Math.min(1,(performance.now()-t0)/550);lvl=st*(1-k);renderSpray();if(k<1)requestAnimationFrame(dr)})()});
- T(1880,()=>{face.classList.add("wet");if(reduce)return;
+ T(1650,()=>{const st=lvl,t0=performance.now();(function dr(){const k=Math.min(1,(performance.now()-t0)/450);lvl=st*(1-k);renderSpray();if(k<1)requestAnimationFrame(dr)})()});
+ T(2080,()=>{face.classList.add("wet");if(reduce)return;
   const fr=port.getBoundingClientRect(),mx=fr.left-br.left+fr.width*.6,my=fr.top-br.top+fr.height*.74;
   for(let i=0;i<34;i++){const d=i*9;setTimeout(()=>{drops.push({x:mx,y:my,vx:2.6+Math.random()*1.4,vy:-6.5-Math.random()*1.5,g:.32,t:0,T:55,r:2.5+Math.random()*2.5});if(!sraf)sraf=requestAnimationFrame(stick)},d)}});
- T(2350,()=>say("OK OK, I'll book it!!",1700));
- T(3700,()=>{const sp=$("stamp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");tone("dunk");if(!reduce)booth.animate([{translate:"0 0"},{translate:"0 6px"},{translate:"0 0"}],{duration:180})});
- T(5500,()=>{face.classList.remove("wet");dunking=false});
+ T(2500,()=>say("OK OK, I'll book it!!",1700));
+ T(3900,()=>{const sp=$("stamp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");tone("dunk");if(!reduce)booth.animate([{translate:"0 0"},{translate:"0 6px"},{translate:"0 0"}],{duration:180})});
+ T(5700,()=>{face.classList.remove("wet");dunking=false});
  renderSpray()}
 function stick(){const r=booth.getBoundingClientRect();sx.clearRect(0,0,r.width,r.height);
  drops=drops.filter(p=>p.t<=p.T);
