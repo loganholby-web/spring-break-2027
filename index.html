@@ -164,8 +164,8 @@ button{font:inherit;color:inherit}
 @keyframes bobx{50%{translate:0 4px;rotate:-8deg}}
 @keyframes swim{50%{translate:-40px 0}}
 .face .mask,.face .snork,.face .hatduck{position:absolute;opacity:0;pointer-events:none;transform:scale(.3);transition:opacity .2s,transform .35s cubic-bezier(.2,1.6,.4,1)}
-.face .mask{left:24%;top:36%;width:60%;rotate:-8deg}
-.face .snork{left:20%;top:14%;width:11%;rotate:-8deg;z-index:-1}
+.face .mask{left:28%;top:36%;width:60%;rotate:-8deg}
+.face .snork{left:24%;top:14%;width:11%;rotate:-8deg;z-index:-1}
 .face img{position:relative;z-index:-2}
 .face{isolation:isolate}
 .face .hatduck{left:36%;top:-1%;width:30%;rotate:6deg}
@@ -384,7 +384,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <div class="booth" id="booth" tabindex="0" role="button" aria-label="Spray Shane with the water gun. Press space to spray.">
 <div class="awning"></div>
 <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="tank"><div class="port" id="port"><div class="face" id="face"><img src="shane.jpg" alt="Shane" draggable="false"><svg class="mask" viewBox="0 0 120 56" aria-hidden="true"><path d="M0 22 H120" stroke="#1d2b33" stroke-width="7"/><rect x="10" y="6" width="100" height="40" rx="18" fill="rgba(160,235,255,.45)" stroke="#ff3d6e" stroke-width="7"/><path d="M60 8 V44" stroke="#ff3d6e" stroke-width="7"/><path d="M26 14 L38 14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M74 14 L86 14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg><svg class="snork" viewBox="0 0 30 90" aria-hidden="true"><path d="M8 88 V20 Q8 6 22 6" fill="none" stroke="#ffb703" stroke-width="9" stroke-linecap="round"/><rect x="16" y="0" width="12" height="12" rx="3" fill="#ff3d6e"/></svg><svg class="hatduck" viewBox="0 0 48 38" aria-hidden="true"><ellipse cx="22" cy="27" rx="19" ry="10" fill="#ffd166"/><circle cx="31" cy="13" r="10" fill="#ffd166"/><path d="M40 12 L48 15 L40 18Z" fill="#ff8a00"/><circle cx="33" cy="10" r="2" fill="#073b4c"/><path d="M7 23 Q14 18 19 25" fill="none" stroke="#f4a300" stroke-width="3"/></svg></div>
+<div class="tank"><div class="port" id="port"><div class="face" id="face"><img src="shane.jpg" alt="Shane" draggable="false"><svg class="mask" viewBox="0 0 120 56" aria-hidden="true"><path d="M0 22 H12 M108 22 H120" stroke="#1d2b33" stroke-width="7"/><rect x="10" y="6" width="100" height="40" rx="18" fill="rgba(160,235,255,.45)" stroke="#ff3d6e" stroke-width="7"/><path d="M60 8 V44" stroke="#ff3d6e" stroke-width="7"/><path d="M26 14 L38 14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/><path d="M74 14 L86 14" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/></svg><svg class="snork" viewBox="0 0 30 90" aria-hidden="true"><path d="M8 88 V20 Q8 6 22 6" fill="none" stroke="#ffb703" stroke-width="9" stroke-linecap="round"/><rect x="16" y="0" width="12" height="12" rx="3" fill="#ff3d6e"/></svg><svg class="hatduck" viewBox="0 0 48 38" aria-hidden="true"><ellipse cx="22" cy="27" rx="19" ry="10" fill="#ffd166"/><circle cx="31" cy="13" r="10" fill="#ffd166"/><path d="M40 12 L48 15 L40 18Z" fill="#ff8a00"/><circle cx="33" cy="10" r="2" fill="#073b4c"/><path d="M7 23 Q14 18 19 25" fill="none" stroke="#f4a300" stroke-width="3"/></svg></div>
 <div class="water" id="water"><span class="toy duck" id="duck"><svg width="44" height="36" viewBox="0 0 44 36"><ellipse cx="22" cy="26" rx="18" ry="9" fill="#ffd166"/><circle cx="30" cy="12" r="9" fill="#ffd166"/><path d="M38 12 L46 14 L38 16Z" fill="#ff8a00"/><circle cx="32" cy="10" r="1.8" fill="#073b4c"/><path d="M8 22 Q14 18 18 24" fill="none" stroke="#f4a300" stroke-width="3"/></svg></span><span class="toy fin" id="fin"><svg width="36" height="30" viewBox="0 0 36 30"><path d="M2 30 Q14 0 34 2 Q24 14 28 30Z" fill="#5b6b75"/><path d="M8 30 Q16 10 30 6" fill="none" stroke="#8fa1ab" stroke-width="2"/></svg></span></div>
 <div id="drips"></div></div>
 <div class="plaque">Staller of the year</div></div>
@@ -572,17 +572,17 @@ const SRC={royalton:["Royalton Resorts","https://www.royaltonresorts.com/resorts
 barcelo:["Barceló Hotel Group","https://www.barcelo.com/en-us/barcelo-bavaro-palace/galleries/"],
 catalonia:["Catalonia Hotels","https://www.cataloniahotels.com/en/hotel/catalonia-punta-cana"]};
 const PH={
-royalton:[["roy-1","The whole resort on Bloody Bay"],["roy-2","Main pool"],["roy-3","Sands beach bar"],["roy-4","The beach"],["roy-5","Nights at the bar"],["roy-6","Swim-out suite"]],
+royalton:[["roy-1","The whole resort on Bloody Bay"],["roy-2","Main pool"],["roy-3","Sands beach bar"],["roy-4","The beach"],["roy-5","Nights at the bar"],["roy-6","Ocean-view suite"]],
 "occidental-punta-cana":[["opc-1","The resort on Bávaro Beach"],["opc-2","Main pool at sunset"],["opc-3","The pools lit up at night"],["opc-4","Sunrise on the beach"],["opc-5","The disco"],["opc-6","Nightly shows"]],
-"occidental-caribe":[["occ-1","The resort from above"],["occ-2","Pools and water park by the beach"],["occ-3","The beach"],["occ-4","The long pool"],["occ-5","Beach volleyball"],["occ-6","Flying trapeze"]],
-barcelo:[["bar-1","The resort on the beach"],["bar-2","Pool with a palapa bar"],["bar-3","The long pool"],["bar-4","Water park slide"],["bar-5","24-hour casino"],["bar-6","The beach"]],
+"occidental-caribe":[["occ-1","The resort from above"],["occ-2","Pool with a palapa bar"],["occ-3","The beach"],["occ-4","The long pool"],["occ-5","Beach volleyball"],["occ-6","The theater"]],
+barcelo:[["bar-1","The resort on the beach"],["bar-2","Pool with a palapa bar"],["bar-3","The long pool"],["bar-4","Drinks in the pool"],["bar-5","24-hour casino"],["bar-6","The beach"]],
 catalonia:[["cat-1","Main pool by the sea"],["cat-2","The pool from above"],["cat-3","Swim-up pools"],["cat-4","The beach from above"],["cat-5","Pool with palm islands"],["cat-6","Beach lounge"]]
 };
 const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1]}));
 const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">`:scene(o,1)};
 function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
  return `<div class="gal">${ps.map((p,i)=>`<figure><img src="${p.f}" alt="${esc(p.cap)}" ${i?'loading="lazy"':""}><figcaption>${ps.length>1?`${i+1}/${ps.length} &middot; `:""}${esc(p.cap)}</figcaption></figure>`).join("")}</div>`}
-const gphotos=o=>`<a class="realph" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(o.name+" "+o.where)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>See the resort's real photos on Google</a>`;
+const gphotos=o=>`<a class="realph" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(o.name+" "+o.where)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>More photos on Google</a>`;
 const credits=o=>{const c=SRC[o.id];return gphotos(o)+(c?`<p class="small">Photos from the official <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} website</a>. Swipe the photo for more.</p>`:"")};
 /* resort cards */
 function renderPicks(){
