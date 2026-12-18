@@ -169,7 +169,7 @@ button{font:inherit;color:inherit}
 .bubble{position:absolute;z-index:6;left:50%;top:70px;max-width:min(240px,60%);background:#fff;color:#073b4c;font-weight:700;font-size:16px;line-height:1.25;padding:10px 14px;border-radius:18px;box-shadow:0 6px 0 rgba(0,0,0,.2);opacity:0;transform:scale(.3) rotate(-6deg);transform-origin:0 100%;transition:opacity .15s,transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none}
 .bubble.on{opacity:1;transform:scale(1) rotate(-3deg)}
 .bubble::after{content:"";position:absolute;left:14px;bottom:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
-.combo{position:absolute;z-index:6;right:18px;top:64px;font:34px/1 Shrikhand,cursive;color:#ffb703;text-shadow:0 3px 0 #b81f48;opacity:0;pointer-events:none}
+.combo{position:absolute;z-index:6;left:20px;bottom:56px;font:44px/1 Shrikhand,cursive;transform-origin:0 100%;color:#ffb703;text-shadow:0 3px 0 #b81f48;opacity:0;pointer-events:none}
 .combo.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{0%{transform:scale(.3);opacity:1}60%{transform:scale(1.25);opacity:1}100%{transform:scale(1);opacity:1}}
 .dunk{position:absolute;inset:0;display:grid;place-items:center;z-index:7;pointer-events:none;font:clamp(48px,11vw,96px)/1 Shrikhand,cursive;color:#fff;text-shadow:0 6px 0 #ff3d6e,0 10px 30px rgba(0,0,0,.4);opacity:0;transform:scale(.2) rotate(-12deg)}
