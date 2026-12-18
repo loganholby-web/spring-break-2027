@@ -566,21 +566,24 @@ function scene(o,small){
  return g+"</svg>";
 }
 
-const CW="https://commons.wikimedia.org/wiki/File:";
+const SRC={royalton:["Royalton Resorts","https://www.royaltonresorts.com/resorts/negril/gallery"],
+"occidental-punta-cana":["Barceló Hotel Group","https://www.barcelo.com/en-us/occidental-punta-cana/galleries/"],
+"occidental-caribe":["Barceló Hotel Group","https://www.barcelo.com/en-us/occidental-caribe/galleries/"],
+barcelo:["Barceló Hotel Group","https://www.barcelo.com/en-us/barcelo-bavaro-palace/galleries/"],
+catalonia:["Catalonia Hotels","https://www.cataloniahotels.com/en/hotel/catalonia-punta-cana"]};
 const PH={
-royalton:[["royalton-1","Royalton Negril over Bloody Bay","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(4).jpg"],["royalton-2","The view from a Royalton Negril balcony","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(5).jpg"],["royalton-3","The clear water of Bloody Bay, by the resort","Cuban Boy","CC0","Bloody_Bay_-_Royalton_Negril_(1).jpg"]],
-"occidental-punta-cana":[["occpc-1","Bávaro Beach, the beach this resort is on","Hans Buch","public domain","Playa_Bavaro_310.jpg"],["occpc-2","Party catamarans off Bávaro Beach","Hans Buch","public domain","Playa_Bavaro_142.jpg"],["occpc-3","Palapas on a Punta Cana beach","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(4).jpg"]],
-"occidental-caribe":[["occcar-1","Turquoise water on a Punta Cana beach","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(6).jpg"],["occcar-2","Punta Cana beach in the afternoon","Nelson Pérez","CC BY-SA 3.0","Punta_Cana,_República_Dominicana_-_panoramio_(3).jpg"],["occcar-3","Bávaro Beach","Hans Buch","public domain","Playa_Bavaro_293.jpg"]],
-barcelo:[["barcelo-1","Pool and hotel at the Barceló Bávaro resort","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio_-_Cid_Penteado_Jr.jpg"],["barcelo-2","Pool with a palapa bar","Cid Penteado Jr","CC BY-SA 3.0","PUNTA_CANA,_REPUBLICA_DOMINICANA,_BARCELO_BAVARO_HOTEL_-_panoramio_(4).jpg"],["barcelo-3","Palapa bar by the beach","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio.jpg"],["barcelo-4","The sea by Barceló Bávaro Palace","Сергей Марцынюк","CC BY-SA 3.0","Sea_cerca_del_Barcelo_Bavaro_Palace_Deluxe_-_panoramio.jpg"]],
-catalonia:[["catalonia-1","Cabeza de Toro beach, where the resort is","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_1.jpg"],["catalonia-2","The water at Cabeza de Toro","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_2.jpg"]]
+royalton:[["roy-1","The whole resort on Bloody Bay"],["roy-2","Main pool"],["roy-3","Sands beach bar"],["roy-4","The beach"],["roy-5","Nights at the bar"],["roy-6","Swim-out suite"]],
+"occidental-punta-cana":[["opc-1","The resort on Bávaro Beach"],["opc-2","Main pool at sunset"],["opc-3","The pools lit up at night"],["opc-4","Sunrise on the beach"],["opc-5","The disco"],["opc-6","Nightly shows"]],
+"occidental-caribe":[["occ-1","The resort from above"],["occ-2","Pools and water park by the beach"],["occ-3","The beach"],["occ-4","The long pool"],["occ-5","Beach volleyball"],["occ-6","Flying trapeze"]],
+barcelo:[["bar-1","The resort on the beach"],["bar-2","Pool with a palapa bar"],["bar-3","The long pool"],["bar-4","Water park slide"],["bar-5","24-hour casino"],["bar-6","The beach"]],
+catalonia:[["cat-1","Main pool by the sea"],["cat-2","The pool from above"],["cat-3","Swim-up pools"],["cat-4","The beach from above"],["cat-5","Pool with palm islands"],["cat-6","Beach lounge"]]
 };
-const BEACH={"occidental-punta-cana":"Its beach","occidental-caribe":"Punta Cana beach",catalonia:"Its beach"};
-const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1],by:a[2],lic:a[3],page:CW+a[4]}));
-const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">${BEACH[o.id]?`<span class="beachtag">${BEACH[o.id]}</span>`:""}`:scene(o,1)};
+const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1]}));
+const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">`:scene(o,1)};
 function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
  return `<div class="gal">${ps.map((p,i)=>`<figure><img src="${p.f}" alt="${esc(p.cap)}" ${i?'loading="lazy"':""}><figcaption>${ps.length>1?`${i+1}/${ps.length} &middot; `:""}${esc(p.cap)}</figcaption></figure>`).join("")}</div>`}
 const gphotos=o=>`<a class="realph" href="https://www.google.com/search?tbm=isch&amp;q=${encodeURIComponent(o.name+" "+o.where)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>See the resort's real photos on Google</a>`;
-const credits=o=>{const ps=phs(o);return gphotos(o)+(ps.length?`<p class="small">Photos from Wikimedia Commons: ${ps.filter((p,i)=>ps.findIndex(q=>q.by===p.by)===i).map(p=>`<a href="${p.page}">${esc(p.by)}</a> (${esc(p.lic)})`).join(", ")}. ${BEACH[o.id]?"There are no free photos of this resort itself, so these show the beaches around it. Tap the button above for the resort's own pictures. ":""}Swipe the photo for more.</p>`:"")};
+const credits=o=>{const c=SRC[o.id];return gphotos(o)+(c?`<p class="small">Photos from the official <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} website</a>. Swipe the photo for more.</p>`:"")};
 /* resort cards */
 function renderPicks(){
  $("picks").innerHTML=R.map(o=>{
