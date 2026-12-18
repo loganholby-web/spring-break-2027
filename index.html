@@ -6,6 +6,7 @@
 <title>Spring break 2027</title>
 <meta name="claude:search" content="A tropical spring break trip planner for a group flying from Chicago. Tap each all-inclusive resort in Jamaica or Punta Cana to see its nightlife, bars, food, pools, flights and links to photos and video tours, shuffle who shares which hotel room with an animated room generator, and tick off the steps before booking. Bright illustrated sunset beach style.">
 <link rel="artifact-thumbnail" href="thumb.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff7a59'/%3E%3Ccircle cx='32' cy='36' r='14' fill='%23ffd25a'/%3E%3Crect y='38' width='64' height='26' fill='%2300898c'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Spring break 2027">
 <meta property="og:description" content="Pick the resort, shuffle the rooms, spray Shane.">
@@ -141,8 +142,8 @@ button{font:inherit;color:inherit}
 .spray-band{background:var(--hib);color:#fff;overflow-x:clip}
 .spray-band .lede{color:#ffe3ea}
 .booth{position:relative;margin-top:22px;height:clamp(500px,74vw,580px);border-radius:26px;background:linear-gradient(#0b4a5e,#073b4c);overflow:hidden;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;box-shadow:0 10px 0 #b81f48;outline-offset:4px}
-.awning{position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(90deg,#ff3d6e 0 44px,#fff 44px 88px);z-index:3}
-.awning::after{content:"";position:absolute;left:0;right:0;top:28px;height:22px;background:radial-gradient(circle at 22px 0,#ff3d6e 21px,#0000 22px) 0 0/88px 22px repeat-x,radial-gradient(circle at 66px 0,#fff 21px,#0000 22px) 0 0/88px 22px repeat-x}
+.awning{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(90deg,#fff 0 50%,#c81e4e 50% 100%) 0 0/10% 100% repeat-x;z-index:3}
+.awning::after{content:"";position:absolute;left:0;right:0;top:28px;height:22px;background:radial-gradient(25% 100% at 25% 0,#fff 98%,#0000) 0 0/10% 100% repeat-x,radial-gradient(25% 100% at 75% 0,#c81e4e 98%,#0000) 0 0/10% 100% repeat-x}
 .bulbs{position:absolute;left:14px;right:14px;top:60px;display:flex;justify-content:space-between;z-index:1}
 .bulbs i{width:10px;height:10px;border-radius:50%;background:#ffd36b;box-shadow:0 0 10px #ffb703;animation:blink 1.2s steps(2) infinite}
 .bulbs i:nth-child(even){animation-delay:.6s}
@@ -202,7 +203,8 @@ button{font:inherit;color:inherit}
 .progtxt{margin-top:8px;font-weight:700}
 .todo{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:10px}
 .todo label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;background:#0b4a5e;border-radius:16px;padding:14px;cursor:pointer;min-height:44px}
-.todo input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--mango)}
+.todo input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:2px 0 0;border:2px solid var(--mango);border-radius:7px;background:transparent;cursor:pointer}
+.todo input:checked{background:var(--mango) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.5l4 4 8-9' fill='none' stroke='%23073b4c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
 .todo label:has(input:checked){background:#0a3e4f;color:#8fb7bf}
 .todo label:has(input:checked) b{text-decoration:line-through}
 .todo b{display:block}
@@ -241,11 +243,13 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .shead .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .pill{border-radius:999px;padding:4px 12px;font-weight:700;font-size:15px}
 .pill.p{background:var(--hib);color:#fff}
+.pill.over{background:light-dark(#ffe0e8,#3a1a2c);color:light-dark(#c2184a,#ff9bb7)}
 .pill.o{background:light-dark(#e6f6f6,#0f4656);color:light-dark(#05606a,#9fe6df)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 20px}
 .stat{background:var(--sand);border-radius:16px;padding:10px 6px;text-align:center}
 .stat b{display:block;font:24px/1.1 Shrikhand,cursive;color:var(--hib)}
-.stat span{font-size:13px;color:var(--soft)}
+.stat span{font-size:13px;line-height:1.25;color:var(--soft);display:block}
+.stat{display:grid;align-content:center}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:6px 20px 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
@@ -276,7 +280,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .mt b{font-size:17px;position:relative}
 .mt span{font-size:13px;opacity:.9;position:relative}
 .sfoot{display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--bg)}
-.sfoot .btn{flex:1}
+.sfoot .btn{flex:1;padding:0 12px;white-space:nowrap;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -370,7 +374,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <div class="bubble" id="bubble"></div>
 <div class="combo" id="combo"></div>
 <div class="dunk" id="dunk">DUNKED!</div>
-<svg class="gun" id="gun" viewBox="0 0 150 80" aria-hidden="true"><path d="M20 48 L14 78 L34 78 L42 48Z" fill="#073b4c"/><rect x="40" y="46" width="12" height="16" rx="5" fill="none" stroke="#073b4c" stroke-width="4"/><rect x="8" y="22" width="112" height="30" rx="14" fill="#00a6a6"/><rect x="18" y="27" width="84" height="6" rx="3" fill="#fff" opacity=".35"/><circle cx="62" cy="16" r="17" fill="#ff8a00"/><circle cx="62" cy="16" r="11" fill="#5fd8cc"/><path d="M53 18 q9 -6 18 0 v4 a9 9 0 0 1 -18 0z" fill="#1fb3b0"/><rect x="112" y="24" width="34" height="12" rx="5" fill="#ff8a00"/><rect x="143" y="25" width="7" height="10" rx="2" fill="#073b4c"/><rect x="66" y="50" width="42" height="10" rx="5" fill="#ff8a00"/></svg>
+<svg class="gun" id="gun" viewBox="0 0 150 80" aria-hidden="true"><path d="M20 48 L14 78 L34 78 L42 48Z" fill="#ff8a00"/><path d="M18 60 L34 60" stroke="#c96a00" stroke-width="3"/><rect x="40" y="46" width="12" height="16" rx="5" fill="none" stroke="#fff" stroke-width="4"/><rect x="8" y="22" width="112" height="30" rx="14" fill="#00a6a6"/><rect x="18" y="27" width="84" height="6" rx="3" fill="#fff" opacity=".35"/><circle cx="62" cy="16" r="17" fill="#ff8a00"/><circle cx="62" cy="16" r="11" fill="#5fd8cc"/><path d="M53 18 q9 -6 18 0 v4 a9 9 0 0 1 -18 0z" fill="#1fb3b0"/><rect x="112" y="24" width="34" height="12" rx="5" fill="#ff8a00"/><rect x="143" y="25" width="7" height="10" rx="2" fill="#073b4c"/><rect x="66" y="50" width="42" height="10" rx="5" fill="#ff8a00"/></svg>
 <canvas id="spraycv" aria-hidden="true"></canvas>
 <p class="aimhint" id="aimhint">Aim at his face. Hold to spray.</p>
 </div>
@@ -405,7 +409,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <div class="veil" id="veil"></div>
 <div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="stitle" aria-hidden="true">
 <div class="scroll-y" id="sbody"></div>
-<div class="sfoot"><button class="btn hot" type="button" id="ourpick">Make it our pick</button><a class="btn ghost" href="https://www.aavacations.com/">Book on AA</a></div>
+<div class="sfoot"><button class="btn hot" type="button" id="ourpick">Pick this one</button><a class="btn ghost" href="https://www.aavacations.com/">Book on AA</a></div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -480,7 +484,7 @@ JM:[["Tue","Mar 23","Land at Montego Bay, ride to Negril, straight to the beach.
 DR:[["Tue","Mar 23","Land 3:58pm, check in, sunset on the beach."],["Wed","Mar 24","Catamaran day to Saona Island."],["Thu","Mar 25","Dune buggies and Macao Beach."],["Fri","Mar 26","Hoyo Azul swimming hole, last night out at the resort."],["Sat","Mar 27","Pack, 3:22pm nonstop home."]]
 };
 const TODO=[
-["agree","Everyone agrees on the resort","Open each one above and hit “Make it our pick”."],
+["agree","Everyone agrees on the resort","Open each one above and hit “Pick this one”."],
 ["call","Resort OKs the group in writing","A dad in each room, 18-year-olds plus two 17-year-olds."],
 ["pass","Every passport good through the trip","Check the dates now. Renewals take weeks."],
 ["letter","Nino's parents sign an OK letter","He's not traveling with his own dad (Shane too, if the shuffle puts him in the other room). Punta Cana resorts also want their own form."],
@@ -607,11 +611,11 @@ function renderSheet(){
   <div class="rnav"><button type="button" id="sprev" aria-label="Previous resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><span>Resort ${i+1} of ${R.length}</span><button type="button" id="snext" aria-label="Next resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button></div></div>
   <div class="shead"><span class="where">${esc(o.where)}</span><h2 id="stitle">${esc(o.name)}</h2>
   <p class="lede" style="margin-top:8px">${esc(o.vibe)}</p>${credits(o)}
-  <div class="row"><span class="pill ai2">All-inclusive</span><span class="pill p">${money(o.pp)} each</span><span class="pill o">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
+  <div class="row"><span class="pill ai2">All-inclusive</span><span class="pill p">${money(o.pp)} each</span><span class="pill ${o.pp>BUDGET?"over":"o"}">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
   <div class="stats">${o.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
   <div class="tabs" role="tablist">${TABS.map(t=>`<button class="tab" role="tab" type="button" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join("")}</div>
   <div class="tp" role="tabpanel">${tabBody(o)}</div>`;
- $("ourpick").textContent=o.id===S.pick?"This is our pick":"Make it our pick";
+ $("ourpick").textContent=o.id===S.pick?"Our pick":"Pick this one";
 }
 function openSheet(id,fromHash){
  const o=R.find(r=>r.id===id);if(!o)return;
@@ -664,8 +668,8 @@ function place(){
  const used=new Set(Object.values(S.seat));
  stage.querySelectorAll(".slot").forEach(s=>s.textContent=used.has(s.dataset.s)?"":"open");
  const f=r=>{const ps=PEOPLE.filter(p=>roomOf(p.id)===r),k=ps.filter(p=>p.kid).length;const ad=ps.length-k;return `${ad} adult${ad===1?"":"s"}${k?` + ${k} kid${k>1?"s":""} age 17`:""}`};
- const away=[["shane","d1"],["nino",null]].filter(([kid,dad])=>!dad||roomOf(kid)!==roomOf(dad)).map(x=>PEOPLE.find(p=>p.id===x[0]).n);
- $("formline").innerHTML=`On AA Vacations, type it in as <b>Room 1: ${f("A")}</b> and <b>Room 2: ${f("B")}</b>. The prices were for 2 adults + 2 kids and 3 adults, so a different split can move the price a little. ${away.join(" and ")} ${away.length>1?"aren't":"isn't"} in a room with their own dad, so ${away.length>1?"both need":"needs"} a signed letter from home.`;
+ const shaneAway=roomOf("shane")!==roomOf("d1");
+ $("formline").innerHTML=`On AA Vacations, type it in as <b>Room 1: ${f("A")}</b> and <b>Room 2: ${f("B")}</b>. The prices were for 2 adults + 2 kids and 3 adults, so a different split can move the price a little. Letters from home: Nino needs one (his dad isn't on the trip)${shaneAway?", and so does Shane, since this shuffle puts him in the other room from his dad":""}.`;
 }
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const isDad=id=>PEOPLE.find(p=>p.id===id).dad;
