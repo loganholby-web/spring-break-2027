@@ -135,7 +135,7 @@ button{font:inherit;color:inherit}
 .bulbs i:nth-child(even){animation-delay:.6s}
 @keyframes blink{50%{opacity:.25}}
 .tank{position:absolute;left:50%;top:78px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;z-index:2}
-.port{position:relative;width:min(50vw,250px);aspect-ratio:1;border-radius:50%;border:12px solid #dfe7ea;box-shadow:0 0 0 4px #9aa9b0,inset 0 0 0 4px rgba(0,0,0,.25),0 14px 0 rgba(0,0,0,.25);overflow:hidden;background:#123}
+.port{position:relative;width:clamp(200px,50vw,330px);aspect-ratio:1;border-radius:50%;border:12px solid #dfe7ea;box-shadow:0 0 0 4px #9aa9b0,inset 0 0 0 4px rgba(0,0,0,.25),0 14px 0 rgba(0,0,0,.25);overflow:hidden;background:#123}
 .port::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.35),transparent 32%);pointer-events:none;z-index:5}
 .port .face{position:absolute;inset:0;transform-origin:50% 90%}
 .port img{width:100%;height:100%;object-fit:cover;object-position:56% 40%;display:block;pointer-events:none;transition:filter .3s}
@@ -703,8 +703,9 @@ const sro=new ResizeObserver(sizeCv);sro.observe(booth);
 function pivot(){const r=booth.getBoundingClientRect();return{x:r.width*.74,y:r.height-36}}
 let ang=-Math.PI/2,flip=false;
 function aimGun(){const p=pivot();ang=Math.atan2(aim.y-p.y,aim.x-p.x);ang=Math.max(-Math.PI+.15,Math.min(-.15,ang));flip=ang<-Math.PI/2;
- gun.style.left=(p.x-28)+"px";gun.style.top=(p.y-50)+"px";gun.style.transform=`rotate(${ang}rad)${flip?" scaleY(-1)":""}`}
-function nozzle(){const p=pivot(),oy=flip?20:-20,L=122;return{x:p.x+Math.cos(ang)*L-Math.sin(ang)*oy,y:p.y+Math.sin(ang)*L+Math.cos(ang)*oy}}
+ const k=gk();gun.style.left=(p.x-28)+"px";gun.style.top=(p.y-50)+"px";gun.style.transform=`rotate(${ang}rad) scale(${k},${flip?-k:k})`}
+const gk=()=>booth.clientWidth>=640?1.45:1;
+function nozzle(){const p=pivot(),k=gk(),oy=(flip?20:-20)*k,L=122*k;return{x:p.x+Math.cos(ang)*L-Math.sin(ang)*oy,y:p.y+Math.sin(ang)*L+Math.cos(ang)*oy}}
 function local(e){const r=booth.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function tone(type){if(!S.sound)return;try{ac=ac||new AudioContext();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);
  if(type==="squirt"){const b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const n=ac.createBufferSource(),f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=2400;n.buffer=b;n.connect(f);f.connect(g);g.gain.value=.12;n.start(t)}
