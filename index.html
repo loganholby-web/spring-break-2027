@@ -75,6 +75,8 @@ button{font:inherit;color:inherit}
 .chip{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:light-dark(#e6f6f6,#0f4656);color:light-dark(#05606a,#9fe6df)}
 .chip.party{background:light-dark(#ffe3ea,#3a1a2c);color:light-dark(#c2184a,#ff9bb7)}
 .see{font-weight:700;color:var(--hib);font-size:15px}
+.ai{justify-self:start;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;background:var(--mango);color:#073b4c}
+.pill.ai2{background:var(--mango);color:#073b4c}
 
 /* rooms */
 .rooms-band{background:var(--lagoon);color:#fff;position:relative}
@@ -300,7 +302,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <section class="band" id="pick">
 <div class="wrap">
 <h2>Pick the spot</h2>
-<p class="lede">Tap a resort to see the clubs, bars, food, pools, flights, photos and videos. Every price is the full package for all 7: flights from O'Hare, 4 nights all-inclusive, taxes. The tick on each bar is the $2,000 budget.</p>
+<p class="lede">Tap a resort to see the clubs, bars, food, pools, flights, photos and videos. All 5 are all-inclusive: food and drinks are in the price. Every price is the full package for all 7: flights from O'Hare, 4 nights, taxes. The tick on each bar is the $2,000 budget.</p>
 <div class="picks" id="picks"></div>
 </div>
 </section>
@@ -521,7 +523,7 @@ function renderPicks(){
   const over=o.pp>BUDGET,w=Math.min(100,o.pp/2400*100),b=BUDGET/2400*100;
   return `<button class="pick ${o.id===S.pick?"ours":""}" type="button" data-id="${o.id}" aria-label="Open ${esc(o.name)}">
   <div class="mini">${scene(o,1)}${o.id===S.pick?'<span class="badge">Our pick</span>':""}</div>
-  <div class="txt"><span class="where">${esc(o.where)}</span><h3>${esc(o.name)}</h3>
+  <div class="txt"><span class="where">${esc(o.where)}</span><span class="ai">All-inclusive</span><h3>${esc(o.name)}</h3>
   <span class="pp">${money(o.pp)}<small> each</small></span>
   <span class="bar"><i class="${over?"over":""}" style="width:${w}%"></i><u style="left:${b}%"></u></span>
   <span class="tag ${over?"no":"ok"}">${money(Math.abs(o.pp-BUDGET))} ${over?"over":"under"}</span>
@@ -565,7 +567,7 @@ function renderSheet(){
   <div class="dots">${R.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div></div>
   <div class="shead"><span class="where">${esc(o.where)}</span><h2 id="stitle">${esc(o.name)}</h2>
   <p class="lede" style="margin-top:8px">${esc(o.vibe)}</p>
-  <div class="row"><span class="pill p">${money(o.pp)} each</span><span class="pill o">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
+  <div class="row"><span class="pill ai2">All-inclusive</span><span class="pill p">${money(o.pp)} each</span><span class="pill o">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
   <div class="stats">${o.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
   <div class="tabs" role="tablist">${TABS.map(t=>`<button class="tab" role="tab" type="button" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join("")}</div>
   <div class="tp" role="tabpanel">${tabBody(o)}</div>`;
