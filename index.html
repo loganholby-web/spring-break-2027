@@ -299,6 +299,8 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .sfoot{display:flex;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--line);background:var(--bg)}
 .sfoot .btn{flex:1;padding:0 12px;white-space:nowrap;font-size:15px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* hide the AnswerAI extension's image button, it covers the photo arrows */
+.orca-img-hover-root{display:none!important}
 </style>
 </head>
 <body>
