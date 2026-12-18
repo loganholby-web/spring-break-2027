@@ -59,7 +59,7 @@ button{font:inherit;color:inherit}
 .waves{position:relative}
 .waves::before{content:"";position:absolute;left:0;right:0;top:-22px;height:23px;background:inherit;-webkit-mask:radial-gradient(circle at 24px 30px,#000 26px,#0000 27px) 0 0/48px 23px repeat-x;mask:radial-gradient(circle at 24px 30px,#000 26px,#0000 27px) 0 0/48px 23px repeat-x;pointer-events:none}
 .frond{position:absolute;pointer-events:none;opacity:.22;width:clamp(160px,28vw,320px);z-index:0}
-.frond.tr{right:-40px;top:10px;transform:rotate(200deg)}
+.frond.tr{right:-10px;top:10px;transform:rotate(200deg)}
 .frond.bl{left:-50px;bottom:-20px;transform:rotate(20deg)}
 .band>.wrap{position:relative;z-index:1}
 .hib{position:absolute;pointer-events:none}
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 .pill.ai2{background:var(--mango);color:#073b4c}
 
 /* rooms */
-.rooms-band{background:var(--lagoon);color:#fff;position:relative}
+.rooms-band{background:var(--lagoon);color:#fff;position:relative;overflow-x:clip}
 .rooms-band .lede{color:#e3fbfa}
 .stage{position:relative;margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:stretch}
 @media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -138,7 +138,7 @@ button{font:inherit;color:inherit}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
 
 /* spray shane */
-.spray-band{background:var(--hib);color:#fff}
+.spray-band{background:var(--hib);color:#fff;overflow-x:clip}
 .spray-band .lede{color:#ffe3ea}
 .booth{position:relative;margin-top:22px;height:clamp(500px,74vw,580px);border-radius:26px;background:linear-gradient(#0b4a5e,#073b4c);overflow:hidden;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;box-shadow:0 10px 0 #b81f48;outline-offset:4px}
 .awning{position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(90deg,#ff3d6e 0 44px,#fff 44px 88px);z-index:3}
@@ -153,6 +153,7 @@ button{font:inherit;color:inherit}
 .port .face{position:absolute;inset:0;transform-origin:50% 90%}
 .port img{width:100%;height:100%;object-fit:cover;object-position:56% 40%;display:block;pointer-events:none;transition:filter .3s}
 .water{position:absolute;left:-10%;right:-10%;bottom:0;height:0;background:linear-gradient(rgba(60,200,230,.55),rgba(10,110,160,.82));z-index:3;transition:height .12s linear}
+.water.empty::before{display:none}
 .water::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(12px 8px at 12px 10px,rgba(60,200,230,.55) 98%,#0000) 0 0/24px 12px repeat-x;animation:wave 1.2s linear infinite}
 @keyframes wave{to{background-position:24px 0}}
 .water .toy{position:absolute;top:-30px;font-size:0;transition:opacity .3s,transform .3s;opacity:0;transform:scale(.4)}
@@ -215,6 +216,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .veil.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;z-index:50;left:50%;bottom:0;width:min(780px,100%);height:min(94vh,100%);height:min(94dvh,100%);background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;transform:translate(-50%,105%);transition:transform .42s cubic-bezier(.2,1,.3,1);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 -20px 60px rgba(0,0,0,.35);visibility:hidden}
 .sheet.on{transform:translate(-50%,0);visibility:visible}
+.sheet:focus{outline:none}
 @media(min-width:820px){.sheet{bottom:3vh;height:94vh;border-radius:26px}}
 .sheet .scroll-y{overflow-y:auto;flex:1;overscroll-behavior:contain}
 .scene{position:relative;height:clamp(230px,62vw,380px);overflow:hidden;touch-action:pan-y}
@@ -223,11 +225,14 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .gal::-webkit-scrollbar{display:none}
 .gal figure{margin:0;flex:0 0 100%;scroll-snap-align:start;position:relative}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:68px;right:68px;bottom:16px;text-align:center;font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.gal figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.65));pointer-events:none}
+.gal figcaption{position:absolute;left:64px;right:64px;bottom:20px;text-align:center;font-size:14px;line-height:1.3;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:1}
 .scene .x,.scene .nav{position:absolute;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#073b4c;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .scene .x{right:12px;top:12px}
 .scene .prev{left:12px;bottom:12px}.scene .next{right:12px;bottom:12px}
-.scene .dots{position:absolute;left:16px;top:18px;display:flex;gap:6px;background:rgba(7,30,40,.45);padding:7px 10px;border-radius:999px}
+.rnav{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:4px;background:rgba(7,30,40,.7);border-radius:999px;padding:0;color:#fff;font-weight:700;font-size:14px;z-index:3}
+.rnav button{width:44px;height:44px;border:0;border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.rnav button svg path{stroke:#fff}
 .scene .dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6)}
 .scene .dots i.on{background:#fff;width:22px;border-radius:5px}
 .shead{padding:18px 20px 6px}
@@ -241,7 +246,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .stat{background:var(--sand);border-radius:16px;padding:10px 6px;text-align:center}
 .stat b{display:block;font:24px/1.1 Shrikhand,cursive;color:var(--hib)}
 .stat span{font-size:13px;color:var(--soft)}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 20px 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;overflow-x:auto;padding:6px 20px 10px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:2}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
 .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -351,7 +356,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 </section>
 
 <section class="band spray-band waves" id="spray">
-<svg class="frond bl" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190 Q90 110 190 20" fill="none" stroke="#fff" stroke-width="6"/><g fill="#fff"><path d="M10 190 q-30 -40 -10 -70 q20 30 12 64Z"/><path d="M14 186 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M28 173 q-29 -38 -10 -70 q20 30 12 64Z"/><path d="M32 169 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M46 156 q-28 -36 -10 -70 q20 30 12 64Z"/><path d="M50 152 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M64 139 q-27 -34 -10 -70 q20 30 12 64Z"/><path d="M68 135 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M82 122 q-26 -32 -10 -70 q20 30 12 64Z"/><path d="M86 118 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M100 105 q-25 -30 -10 -70 q20 30 12 64Z"/><path d="M104 101 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M118 88 q-24 -28 -10 -70 q20 30 12 64Z"/><path d="M122 84 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M136 71 q-23 -26 -10 -70 q20 30 12 64Z"/><path d="M140 67 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M154 54 q-22 -24 -10 -70 q20 30 12 64Z"/><path d="M158 50 q40 10 70 -6 q-34 -8 -66 2Z"/></g></svg>
+<svg class="frond tr" viewBox="0 0 200 200" aria-hidden="true"><path d="M10 190 Q90 110 190 20" fill="none" stroke="#fff" stroke-width="6"/><g fill="#fff"><path d="M10 190 q-30 -40 -10 -70 q20 30 12 64Z"/><path d="M14 186 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M28 173 q-29 -38 -10 -70 q20 30 12 64Z"/><path d="M32 169 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M46 156 q-28 -36 -10 -70 q20 30 12 64Z"/><path d="M50 152 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M64 139 q-27 -34 -10 -70 q20 30 12 64Z"/><path d="M68 135 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M82 122 q-26 -32 -10 -70 q20 30 12 64Z"/><path d="M86 118 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M100 105 q-25 -30 -10 -70 q20 30 12 64Z"/><path d="M104 101 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M118 88 q-24 -28 -10 -70 q20 30 12 64Z"/><path d="M122 84 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M136 71 q-23 -26 -10 -70 q20 30 12 64Z"/><path d="M140 67 q40 10 70 -6 q-34 -8 -66 2Z"/><path d="M154 54 q-22 -24 -10 -70 q20 30 12 64Z"/><path d="M158 50 q40 10 70 -6 q-34 -8 -66 2Z"/></g></svg>
 <div class="wrap">
 <h2>Spray Shane</h2>
 <p class="lede">For stalling our spring break booking for 2 months. Tap or hold to spray. Fill the tank to dunk him. Shane said it's fine.</p>
@@ -398,7 +403,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <footer class="band"><div class="wrap">Drinking age is 18 in Jamaica and the Dominican Republic. Shane and Nino get under-18 wristbands, and clubs, casinos and bars check ages.</div></footer>
 
 <div class="veil" id="veil"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle" aria-hidden="true">
+<div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="stitle" aria-hidden="true">
 <div class="scroll-y" id="sbody"></div>
 <div class="sfoot"><button class="btn hot" type="button" id="ourpick">Make it our pick</button><a class="btn ghost" href="https://www.aavacations.com/">Book on AA</a></div>
 </div>
@@ -418,7 +423,7 @@ const R=[
  sc:{sky:["#ff5d7e","#ffc46b"],sea:["#1fb3b0","#0a6f7a"],bldg:"#f6ebde",sun:"#fff1a8",mode:"day",stage:1},
  chips:["Swim-up bar","Nightly shows","Seven Mile Beach"],
  stats:[["8","restaurants"],["6+","bars"],["Yes","swim-up bar"],["No","nightclub"]],
- vibe:"All ages, right on Seven Mile Beach. Negril is Jamaica's beach-bar and sunset town. Still the top pick.",
+ vibe:"All ages, at the north end of Seven Mile Beach on Bloody Bay. Negril is Jamaica's beach-bar and sunset town. Still the top pick.",
  watch:"About $104 each over budget. Get the resort to confirm in writing that a family group with a dad in each room is fine.",
  party:[["hot","Live show on the main stage every night, different each night."],["","No nightclub found on site. Days are the pool and beach bars."],["hot","Negril's beach bars on Seven Mile Beach and sunset cliff jumping at Rick's Café are a taxi ride away."]],
  drinks:[["hot","All drinks included: domestic beer, cocktails and select international brands."],["","Bars: Lobby Bar, Martini Mix, Dips swim-up bar, Sands Beach Bar, SCORE Sports Bar, Reggae Bar & Grill."],["","Stocked minibar in the room and 24-hour room service."]],
@@ -443,7 +448,7 @@ const R=[
  stats:[["7+","restaurants"],["8","bars"],["2+","pools"],["Yes","disco + casino"]],
  vibe:"Lively all-inclusive with a late disco, a casino and a beach bar that stays open until dawn.",
  watch:"Says it won't take spring break groups without its OK. Book as family rooms and get it in writing. Nino needs the Dominican Republic permission form too.",
- party:[["hot","Disco open until the early hours."],["hot","Casino on site."],["hot","Beach Bar open until dawn."]],
+ party:[["hot","Disco open until the early hours."],["hot","Casino on site."],["hot","Beach bar open until dawn."]],
  drinks:[["hot","About 8 bars: two lobby bars, a sports bar with pool tables, the beach bar, and swim-up bars at the pools."]],
  food:[["hot","7 to 8 themed restaurants, including La Hacienda (Mexican)."]],
  pool:[["hot","2 to 3 pools, plus a kids pool with a slide."],["","Beachside trapeze, rock wall, kayaks, marina, spa, gym and game room."]]},
@@ -547,12 +552,12 @@ royalton:[["royalton-1","Royalton Negril over Bloody Bay","Cuban Boy","CC0","Blo
 barcelo:[["barcelo-1","Pool and hotel at the Barceló Bávaro resort","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio_-_Cid_Penteado_Jr.jpg"],["barcelo-2","Pool with a palapa bar","Cid Penteado Jr","CC BY-SA 3.0","PUNTA_CANA,_REPUBLICA_DOMINICANA,_BARCELO_BAVARO_HOTEL_-_panoramio_(4).jpg"],["barcelo-3","Palapa bar by the beach","Cid Penteado Jr","CC BY-SA 3.0","HOTEL_BARCELO_BAVARO_-_panoramio.jpg"],["barcelo-4","The sea by Barceló Bávaro Palace","Сергей Марцынюк","CC BY-SA 3.0","Sea_cerca_del_Barcelo_Bavaro_Palace_Deluxe_-_panoramio.jpg"]],
 catalonia:[["catalonia-1","Cabeza de Toro beach, where the resort is","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_1.jpg"],["catalonia-2","The water at Cabeza de Toro","Danu Widjajanto","CC BY-SA 4.0","Punta_Cana_Beach_Cabeza_De_Toro_2.jpg"]]
 };
-const BEACH={"occidental-punta-cana":1,"occidental-caribe":1,catalonia:1};
+const BEACH={"occidental-punta-cana":"Its beach","occidental-caribe":"Punta Cana beach",catalonia:"Its beach"};
 const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1],by:a[2],lic:a[3],page:CW+a[4]}));
-const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">${BEACH[o.id]?'<span class="beachtag">Its beach</span>':""}`:scene(o,1)};
+const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">${BEACH[o.id]?`<span class="beachtag">${BEACH[o.id]}</span>`:""}`:scene(o,1)};
 function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
  return `<div class="gal">${ps.map((p,i)=>`<figure><img src="${p.f}" alt="${esc(p.cap)}" ${i?'loading="lazy"':""}><figcaption>${ps.length>1?`${i+1}/${ps.length} &middot; `:""}${esc(p.cap)}</figcaption></figure>`).join("")}</div>`}
-const credits=o=>{const ps=phs(o);return ps.length?`<p class="small">Photos from Wikimedia Commons: ${ps.map(p=>`<a href="${p.page}">${esc(p.by)}</a> (${esc(p.lic)})`).filter((v,i,a)=>a.indexOf(v)===i).join(", ")}. ${BEACH[o.id]?"There are no free photos of this resort itself, so these show its beach. Tap Photos &amp; videos for the resort's own pictures. ":""}Swipe the photo for more.</p>`:""};
+const credits=o=>{const ps=phs(o);return ps.length?`<p class="small">Photos from Wikimedia Commons: ${ps.filter((p,i)=>ps.findIndex(q=>q.by===p.by)===i).map(p=>`<a href="${p.page}">${esc(p.by)}</a> (${esc(p.lic)})`).join(", ")}. ${BEACH[o.id]?"There are no free photos of this resort itself, so these show the beaches around it. Tap Photos &amp; videos for the resort's own pictures. ":""}Swipe the photo for more.</p>`:""};
 /* resort cards */
 function renderPicks(){
  $("picks").innerHTML=R.map(o=>{
@@ -598,9 +603,8 @@ function renderSheet(){
  const o=cur,i=R.indexOf(o);
  $("sbody").innerHTML=`<div class="scene">${gal(o)}
   <button class="x" type="button" id="sx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>
-  <button class="nav prev" type="button" id="sprev" aria-label="Previous resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>
-  <button class="nav next" type="button" id="snext" aria-label="Next resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>
-  <div class="dots">${R.map((_,j)=>`<i class="${j===i?"on":""}"></i>`).join("")}</div></div>
+  ${phs(o).length>1?`<button class="nav prev" type="button" id="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><button class="nav next" type="button" id="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>`:""}
+  <div class="rnav"><button type="button" id="sprev" aria-label="Previous resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><span>Resort ${i+1} of ${R.length}</span><button type="button" id="snext" aria-label="Next resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button></div></div>
   <div class="shead"><span class="where">${esc(o.where)}</span><h2 id="stitle">${esc(o.name)}</h2>
   <p class="lede" style="margin-top:8px">${esc(o.vibe)}</p>${credits(o)}
   <div class="row"><span class="pill ai2">All-inclusive</span><span class="pill p">${money(o.pp)} each</span><span class="pill o">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
@@ -616,7 +620,7 @@ function openSheet(id,fromHash){
  $("sheet").classList.add("on");$("veil").classList.add("on");$("sheet").setAttribute("aria-hidden","false");
  document.body.style.overflow="hidden";
  if(!fromHash&&location.hash!=="#"+id)location.hash=id;
- setTimeout(()=>$("sx")?.focus({preventScroll:true}),60);
+ setTimeout(()=>$("sheet").focus({preventScroll:true}),60);
 }
 function closeSheet(){
  if(!cur)return;cur=null;
@@ -629,6 +633,7 @@ const step=d=>openSheet(R[(R.indexOf(cur)+d+R.length)%R.length].id);
 $("sbody").addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
  if(t.id==="sx")closeSheet();else if(t.id==="sprev")step(-1);else if(t.id==="snext")step(1);
+ else if(t.id==="gprev"||t.id==="gnext"){const g=$("sbody").querySelector(".gal"),w=g.clientWidth,n=g.children.length,k=Math.round(g.scrollLeft/w),d=t.id==="gnext"?1:-1;g.scrollTo({left:((k+d+n)%n)*w,behavior:reduce?"auto":"smooth"})}
  else if(t.dataset.t){tab=t.dataset.t;renderSheet();const nt=$("sbody").querySelector(`[data-t="${tab}"]`);nt?.scrollIntoView({inline:"center",block:"nearest"});nt?.focus({preventScroll:true})}
 });
 $("sbody").addEventListener("change",e=>{if(e.target.id==="ns"){S.ns=e.target.checked;save();renderSheet()}});
@@ -711,7 +716,8 @@ $("copy").addEventListener("click",async()=>{
  try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied. Paste it in Snapchat"}catch(e){$("rollmsg").textContent=txt.replace(/\n/g," / ")}
  setTimeout(()=>$("copy").textContent="Copy for Snapchat",2600);
 });
-const ro=new ResizeObserver(()=>{if(!rolling)place()});ro.observe(stage);
+const ro=new ResizeObserver(()=>{if(!rolling)place()});ro.observe(stage);stage.querySelectorAll(".rm").forEach(e=>ro.observe(e));
+document.fonts?.ready?.then(()=>{if(!rolling)place()});addEventListener("load",()=>{if(!rolling)place()});addEventListener("resize",()=>{if(!rolling)place()});
 
 /* confetti */
 const cv=$("fx"),cx=cv.getContext("2d");let parts=[],raf=0;
@@ -736,7 +742,7 @@ let lvl=0,aim={x:0,y:0},hold=null,drops=[],sraf=0,lastHit=0,combo=0,dunking=fals
 S.sn=S.sn||0;S.sd=S.sd||0;if(S.sound===undefined)S.sound=true;
 function sizeCv(){const r=booth.getBoundingClientRect(),d=devicePixelRatio||1;scv.width=r.width*d;scv.height=r.height*d;sx.setTransform(d,0,0,d,0,0);if(!aim.x){const p=port.getBoundingClientRect();aim={x:p.left-r.left+p.width/2,y:p.top-r.top+p.height/2}}aimGun()}
 const sro=new ResizeObserver(sizeCv);sro.observe(booth);
-function pivot(){const r=booth.getBoundingClientRect();return{x:r.width*.74,y:r.height-36}}
+function pivot(){const r=booth.getBoundingClientRect();return{x:r.width*.74,y:r.height-36*gk()}}
 let ang=-Math.PI/2,flip=false;
 function aimGun(){const p=pivot();ang=Math.atan2(aim.y-p.y,aim.x-p.x);ang=Math.max(-Math.PI+.15,Math.min(-.15,ang));flip=ang<-Math.PI/2;
  const k=gk();gun.style.left=(p.x-28)+"px";gun.style.top=(p.y-50)+"px";gun.style.transform=`rotate(${ang}rad) scale(${k},${flip?-k:k})`}
@@ -776,7 +782,7 @@ function stick(){const r=booth.getBoundingClientRect();sx.clearRect(0,0,r.width,
   sx.globalAlpha=p.main?.95:Math.max(0,1-p.t/p.T);sx.fillStyle=p.main?"#8fe9ff":"#d6f8ff";sx.beginPath();sx.arc(p.x,p.y,p.r,0,7);sx.fill();
   if(p.main&&p.t>=p.T){landAt(p.x,p.y,p.b);for(let k=0;k<3;k++)drops.push({x:p.x,y:p.y,vx:(Math.random()-.5)*5,vy:-Math.random()*4,g:.35,t:0,T:22,r:1.5+Math.random()*2})}}
  sx.globalAlpha=1;sraf=drops.length?requestAnimationFrame(stick):0}
-function renderSpray(){$("water").style.height=lvl+"%";$("duck").classList.toggle("on",lvl>25);$("fin").classList.toggle("on",lvl>65);
+function renderSpray(){$("water").style.height=lvl+"%";$("water").classList.toggle("empty",lvl<1);$("duck").classList.toggle("on",lvl>25);$("fin").classList.toggle("on",lvl>65);
  face.querySelector("img").style.filter=`saturate(${1-lvl/250}) brightness(${1-lvl/600})`;
  $("sn").textContent=S.sn;$("sw").textContent=Math.round(lvl)+"%";$("sd").textContent=S.sd;
  $("ssound").textContent=S.sound?"Sound on":"Sound off";$("ssound").setAttribute("aria-pressed",S.sound)}
