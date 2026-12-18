@@ -718,14 +718,14 @@ function fire(){if(dunking)return;const n=nozzle();aimGun();gun.classList.remove
  if(!sraf)sraf=requestAnimationFrame(stick)}
 function landAt(x,y,b){if(b.hit)return;b.hit=true;const pr=port.getBoundingClientRect(),br=booth.getBoundingClientRect(),cx=pr.left-br.left+pr.width/2,cy=pr.top-br.top+pr.height/2;
  if(Math.hypot(x-cx,y-cy)<pr.width/2)hit(x-(pr.left-br.left),y-(pr.top-br.top),pr.width);else if(Math.random()<.15&&performance.now()-lastSay>1800){lastSay=performance.now();say("Missed. He dodges like he dodges booking.",1600)}}
-function hit(px,py,w){const now=performance.now();combo=now-lastHit<700?combo+1:1;lastHit=now;S.sn++;lvl=Math.min(100,lvl+2.6);
+function hit(px,py,w){if(dunking)return;const now=performance.now();combo=now-lastHit<700?combo+1:1;lastHit=now;S.sn++;lvl=Math.min(100,lvl+2.6);
  const dp=$("drips");if(dp.children.length<24){const e=document.createElement("i");e.className="drip";e.style.left=(px/w*100-2)+"%";e.style.top=(py/w*100-3)+"%";dp.appendChild(e);setTimeout(()=>e.remove(),1800)}
  const r=(Math.random()*16-8).toFixed(1);if(!reduce)face.animate([{transform:"none"},{transform:`scale(1.12,.86) rotate(${r}deg)`},{transform:`scale(.94,1.06) rotate(${-r/2}deg)`},{transform:"none"}],{duration:420,easing:"ease-out"});
  if(combo%3===0)tone("bloop");
  if(combo>=3){const c=$("combo");c.textContent="x"+combo;c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop")}
  if(now-lastSay>1300){lastSay=now;say(Math.random()<.45?YELP[Math.floor(Math.random()*YELP.length)]:EXC[ei++%EXC.length])}
  renderSpray();save();if(lvl>=100)dunk()}
-function dunk(){dunking=true;S.sd++;save();tone("dunk");$("bubble").classList.remove("on");
+function dunk(){if(dunking)return;dunking=true;S.sd++;save();tone("dunk");$("bubble").classList.remove("on");
  const dk=$("dunk");dk.classList.remove("on");void dk.offsetWidth;dk.classList.add("on");
  if(!reduce)face.animate([{transform:"none"},{transform:"translateY(8%) rotate(-6deg)"},{transform:"translateY(40%) rotate(10deg)"},{transform:"translateY(40%) rotate(10deg)"},{transform:"none"}],{duration:2600,easing:"ease-in-out"});
  const br=booth.getBoundingClientRect();burst(br.left+br.width/2,Math.max(80,br.top+br.height*.4));
