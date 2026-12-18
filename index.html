@@ -800,12 +800,12 @@ function dunk(){if(dunking)return;dunking=true;S.sd++;save();tone("dunk");$("bub
   for(let i=0;i<70;i++)drops.push({x:px+pw*(.15+Math.random()*.7),y:py+8,vx:(Math.random()-.5)*9,vy:-5-Math.random()*9,g:.4,t:0,T:45,r:2+Math.random()*5});
   for(let i=0;i<40;i++)drops.push({x:px+Math.random()*pw,y:py+pw-10,vx:(Math.random()-.5)*2,vy:-1-Math.random()*3,g:-.02,t:0,T:70,r:2+Math.random()*6,bub:1});
   if(!sraf)sraf=requestAnimationFrame(stick);
-  ["blub","blub","blub!!"].forEach((w,k)=>T(1000+k*260,()=>{const b=document.createElement("span");b.className="blub";b.textContent=w;b.style.left=(px+pw*(.3+k*.18))+"px";b.style.top=(py+pw*.62)+"px";booth.appendChild(b);tone("bloop");setTimeout(()=>b.remove(),1300)}));
+  ["blub","blub","blub!!"].forEach((w,k)=>T(1000+k*260,()=>{const b=document.createElement("span");b.className="blub";b.textContent=w;b.style.left=(px+pw*[.12,.52,.3][k])+"px";b.style.top=(py+pw*[.7,.62,.78][k])+"px";booth.appendChild(b);tone("bloop");setTimeout(()=>b.remove(),1300)}));
  }else burst(br.left+br.width/2,Math.max(80,br.top+br.height*.4));
  T(1650,()=>{const st=lvl,t0=performance.now();(function dr(){const k=Math.min(1,(performance.now()-t0)/450);lvl=st*(1-k);renderSpray();if(k<1)requestAnimationFrame(dr)})()});
  T(2080,()=>{face.classList.add("wet");if(reduce)return;
   const fr=port.getBoundingClientRect(),mx=fr.left-br.left+fr.width*.6,my=fr.top-br.top+fr.height*.74;
-  for(let i=0;i<34;i++){const d=i*9;setTimeout(()=>{drops.push({x:mx,y:my,vx:2.6+Math.random()*1.4,vy:-6.5-Math.random()*1.5,g:.32,t:0,T:55,r:2.5+Math.random()*2.5});if(!sraf)sraf=requestAnimationFrame(stick)},d)}});
+  for(let i=0;i<34;i++){const d=i*9;setTimeout(()=>{drops.push({x:mx,y:my,vx:3+Math.random()*1.6,vy:-7-Math.random()*1.5,g:.32,t:0,T:60,r:4+Math.random()*3,spit:1});if(!sraf)sraf=requestAnimationFrame(stick)},d)}});
  T(2500,()=>say("OK OK, I'll book it!!",1700));
  T(3900,()=>{const sp=$("stamp");sp.classList.remove("on");void sp.offsetWidth;sp.classList.add("on");tone("dunk");if(!reduce)booth.animate([{translate:"0 0"},{translate:"0 6px"},{translate:"0 0"}],{duration:180})});
  T(5700,()=>{face.classList.remove("wet");dunking=false});
@@ -814,7 +814,7 @@ function stick(){const r=booth.getBoundingClientRect();sx.clearRect(0,0,r.width,
  drops=drops.filter(p=>p.t<=p.T);
  for(const p of drops){p.t++;p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;
   if(p.bub){sx.globalAlpha=1-p.t/p.T;sx.strokeStyle="#cdf6ff";sx.lineWidth=2;sx.beginPath();sx.arc(p.x,p.y,p.r,0,7);sx.stroke();continue}
-  sx.globalAlpha=p.main?.95:Math.max(0,1-p.t/p.T);sx.fillStyle=p.main?"#8fe9ff":"#d6f8ff";sx.beginPath();sx.arc(p.x,p.y,p.r,0,7);sx.fill();
+  sx.globalAlpha=p.main||p.spit?.95:Math.max(0,1-p.t/p.T);sx.fillStyle=p.main||p.spit?"#8fe9ff":"#d6f8ff";if(p.spit){sx.strokeStyle="#0a6e8f";sx.lineWidth=2;sx.beginPath();sx.arc(p.x,p.y,p.r,0,7);sx.stroke()}sx.beginPath();sx.arc(p.x,p.y,p.r,0,7);sx.fill();
   if(p.main&&p.t>=p.T){landAt(p.x,p.y,p.b);for(let k=0;k<3;k++)drops.push({x:p.x,y:p.y,vx:(Math.random()-.5)*5,vy:-Math.random()*4,g:.35,t:0,T:22,r:1.5+Math.random()*2})}}
  sx.globalAlpha=1;sraf=drops.length?requestAnimationFrame(stick):0}
 function renderSpray(){$("water").style.height=lvl+"%";$("water").classList.toggle("empty",lvl<1);$("duck").classList.toggle("on",lvl>25);$("fin").classList.toggle("on",lvl>65);
