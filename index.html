@@ -354,7 +354,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .grp{font-size:14px;font-weight:700}
 .pick .pp.gone{color:var(--soft);text-decoration:line-through;text-decoration-thickness:2px}.pick .pp.gone small{display:inline-block;text-decoration:none;margin-left:6px}
 .pick.soldout .mini img,.pick.soldout .mini svg,.soldhead .gal img{filter:grayscale(1) brightness(.72)}
-.sold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);background:#c2184a;color:#fff;border:3px solid #fff;border-radius:10px;padding:6px 18px;font-weight:800;font-size:clamp(24px,7vw,32px);line-height:1.1;letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
+.sold{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);background:#c2184a;color:#fff;border:3px solid #fff;border-radius:10px;padding:6px 18px;font-weight:800;font-size:clamp(21px,6vw,28px);line-height:1.1;letter-spacing:.06em;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4);pointer-events:none;z-index:2}
 .sfoot .btn:disabled{opacity:.55;cursor:not-allowed}
 .chgp{margin:8px 0 14px}.chgp .chg{font-size:14px}
 .ptab{width:100%;border-collapse:collapse;font-size:15px;margin:2px 0 0}.ptab th,.ptab td{text-align:left;padding:7px 8px 7px 0;border-bottom:2px solid var(--line)}.ptab th{font-size:13px;color:var(--soft)}.ptab td:first-child{color:var(--soft)}.ptab .now td{font-weight:700;color:inherit}
@@ -517,7 +517,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <div class="prog"><i id="bar"></i></div>
 <p class="progtxt" id="progtxt"></p>
 <ul class="todo" id="todolist"></ul>
-<p class="fine">Ticks and room shuffles save on this phone only. Prices are what <a href="https://www.aavacations.com/">American Airlines Vacations</a> showed on Dec 23, 2026, checked for 6 people in 2 rooms (2 adults + 1 kid age 17, and 3 adults). Both rooms were for sale at each price, except Royalton Splash, which was sold out for our dates. The up and down marks compare the price per person with Dec 18, when we were 7. Some of the change is the group: a fourth person in a room used to pull the average down. They're "from" prices, don't include AA's booking fee, and can change any day. Resort details come from resort sites and travel listings; counts differ between listings. Riu Palace Bávaro was left off: Riu turns away high school and college spring breakers, even with a parent, and keeps the money.</p>
+<p class="fine">Ticks and room shuffles save on this phone only. Prices are what <a href="https://www.aavacations.com/">American Airlines Vacations</a> showed on Dec 23, 2026, checked for 6 people in 2 rooms (2 adults + 1 kid age 17, and 3 adults). Both rooms were for sale at each price, except Royalton Splash, which was not available for our 4 nights. The up and down marks compare the price per person with Dec 18, when we were 7. Some of the change is the group: a fourth person in a room used to pull the average down. They're "from" prices, don't include AA's booking fee, and can change any day. Resort details come from resort sites and travel listings; counts differ between listings. Riu Palace Bávaro was left off: Riu turns away high school and college spring breakers, even with a parent, and keeps the money.</p>
 </div>
 </section>
 </main>
@@ -672,7 +672,7 @@ const R=[
  chips:["Big water park","Casino next door","Family resort"],
  stats:[["7","restaurants"],["5","bars"],["Yes","water park"],["Next door","disco + casino"]],
  vibe:"Not for sale for our dates on Dec 23. Family resort built around a big water park. You also get parts of Royalton Punta Cana next door.",
- watch:"Sold out: AA Vacations and Expedia had no rooms here for Mar 23 to 27 on Dec 23. The price above is the old one from Dec 18. Hotels.com and Expedia list a spring break check-in age of 20, so each room should be checked in by a dad. The disco and casino next door are 18+, so Nino can't go in. Nino needs the Dominican Republic permission form signed by his parents.",
+ watch:"Not available: AA Vacations, Expedia and the hotel's own site had no rooms here for Mar 23 to 27 on Dec 23. It did sell 7 nights (Mar 23 to 30), so it may have a longer minimum stay around Easter. The price above is the old one from Dec 18. Hotels.com and Expedia list a spring break check-in age of 20, so each room should be checked in by a dad. The disco and casino next door are 18+, so Nino can't go in. Nino needs the Dominican Republic permission form signed by his parents.",
  party:[["hot","Use of Genesis Casino at Royalton Punta Cana next door. Adults only."],["","Nightly shows. The XS Disco is at Royalton Punta Cana and is 18+."],["","Days are the water slides and pool bars."]],
  drinks:[["hot","All drinks included at about 5 bars, plus some bars next door."],["","Lobby Bar, Bellini Bar, Social Bar, Splash Pool Bar, Bubbles Pool Bar."],["","Stocked minibar and room service."]],
  food:[["hot","7 restaurants, plus some next door at Royalton Punta Cana."],["","Bella Cucina (Italian), Mexicana Cantina, Under the Sea, Score Sports Bar."],["","Selections buffet, Beans Café and Bites snack bar."]],
@@ -779,12 +779,12 @@ const gphotos=o=>`<a class="realph" href="https://www.google.com/search?tbm=isch
 const credits=o=>{const c=SRC[o.id];return gphotos(o)+(c?`<p class="small">Photos from the official <a href="${c[1]}" target="_blank" rel="noopener">${esc(c[0])} website</a>. Swipe the photo for more.</p>`:"")};
 /* resort cards */
 const starTag=(o,long)=>o.stars?`<span class="stars" aria-label="${o.stars} out of 5 stars"><b style="--p:${o.stars/5*100}%" aria-hidden="true">★★★★★</b>${o.stars}-star${long?" hotel (AA Vacations rating)":""}</span>`:"";
-const chg=o=>{if(o.gone)return `<span class="chg up">Sold out for our dates</span>`;if(!o.was)return `<span class="chg new">New on this page</span>`;const d=Math.round(o.pp)-Math.round(o.was);return d===0?`<span class="chg">Same as ${BEFORE}</span>`:`<span class="chg ${d>0?"up":"down"}">${d>0?"▲ up":"▼ down"} ${money(Math.abs(d))} since ${BEFORE}</span>`};
+const chg=o=>{if(o.gone)return `<span class="chg up">Not available for our 4 nights</span>`;if(!o.was)return `<span class="chg new">New on this page</span>`;const d=Math.round(o.pp)-Math.round(o.was);return d===0?`<span class="chg">Same as ${BEFORE}</span>`:`<span class="chg ${d>0?"up":"down"}">${d>0?"▲ up":"▼ down"} ${money(Math.abs(d))} since ${BEFORE}</span>`};
 function renderPicks(){
  $("picks").innerHTML=R.map(o=>{
   const over=o.pp>BUDGET,w=Math.min(100,o.pp/3300*100),b=BUDGET/3300*100;
-  return `<button class="pick ${o.id===S.pick?"ours":""} ${o.gone?"soldout":""}" type="button" data-id="${o.id}" aria-label="Open ${esc(o.name)}${o.gone?", sold out":""}">
-  <div class="mini">${cover(o)}${o.gone?'<span class="sold">SOLD OUT</span>':""}${o.id===S.pick?'<span class="badge">Our pick</span>':""}</div>
+  return `<button class="pick ${o.id===S.pick?"ours":""} ${o.gone?"soldout":""}" type="button" data-id="${o.id}" aria-label="Open ${esc(o.name)}${o.gone?", not available for our dates":""}">
+  <div class="mini">${cover(o)}${o.gone?'<span class="sold">NOT AVAILABLE</span>':""}${o.id===S.pick?'<span class="badge">Our pick</span>':""}</div>
   <div class="txt"><span class="where">${esc(o.where)}</span><span class="ai">All-inclusive</span><h3>${esc(o.name)}</h3>${starTag(o)}
   <span class="pp ${o.gone?"gone":""}">${money(o.pp)}<small> each${o.gone?`, old price`:""}</small></span>
   ${o.gone?"":`<span class="grp">${money(o.total)} for all ${GROUP}</span>`}${chg(o)}
@@ -813,7 +813,7 @@ function tabBody(o){
  if(tab==="pool")return facts(o.pool);
  if(tab==="trip"){const ns=S.ns&&o.ns,total=o.total+(ns?o.ns:0);
   const old=o.gone||o.was;
-  const pt=`<table class="ptab" aria-label="Price check"><tr><th>Checked</th><th>Each</th><th>Group</th></tr>${old?`<tr><td>${BEFORE}, 7 people</td><td>${money(o.gone?o.pp:o.was)}</td><td>${money(WAS7[o.id])}</td></tr>`:""}<tr class="now"><td>${CHECKED}, ${GROUP} people</td><td>${o.gone?"Sold out":money(o.pp)}</td><td>${o.gone?"Sold out":money(o.total)}</td></tr></table>`;
+  const pt=`<table class="ptab" aria-label="Price check"><tr><th>Checked</th><th>Each</th><th>Group</th></tr>${old?`<tr><td>${BEFORE}, 7 people</td><td>${money(o.gone?o.pp:o.was)}</td><td>${money(WAS7[o.id])}</td></tr>`:""}<tr class="now"><td>${CHECKED}, ${GROUP} people</td><td>${o.gone?"Not available":money(o.pp)}</td><td>${o.gone?"Not available":money(o.total)}</td></tr></table>`;
   if(o.gone)return pt+`<div class="warn"><b>Watch out:</b> ${esc(o.watch)}</div>`;
   return `<div class="big"><div><b>${money(total/GROUP)}</b><span>per person</span></div><div><b>${money(total)}</b><span>total for ${GROUP}</span></div><div><b>${money(BUDGET*GROUP)}</b><span>budget for ${GROUP}</span></div></div>${pt}<p class="chgp">${chg(o)}</p>
   <div class="legs"><div class="leg">${plane}<p><strong>Going</strong>${esc(ns?o.nsOut:o.f.out)}</p></div><div class="leg">${van}<p><strong>To the resort</strong>${esc(o.ride||o.f.ride)}</p></div><div class="leg">${home}<p><strong>Coming home</strong>${esc(o.f.back)}</p></div></div>
@@ -829,17 +829,17 @@ function tabBody(o){
 }
 function renderSheet(){
  const o=cur,i=R.indexOf(o);
- $("sbody").innerHTML=`<div class="scene ${o.gone?"soldhead":""}">${gal(o)}${o.gone?'<span class="sold">SOLD OUT</span>':""}
+ $("sbody").innerHTML=`<div class="scene ${o.gone?"soldhead":""}">${gal(o)}${o.gone?'<span class="sold">NOT AVAILABLE</span>':""}
   <button class="x" type="button" id="sx" aria-label="Close"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M3 3 L15 15 M15 3 L3 15" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>
   ${phs(o).length>1?`<button class="nav prev" type="button" id="gprev" aria-label="Previous photo"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><button class="nav next" type="button" id="gnext" aria-label="Next photo"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button>`:""}
   <div class="rnav"><button type="button" id="sprev" aria-label="Previous resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M12 3 L5 9 L12 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button><span>Resort ${i+1} of ${R.length}</span><button type="button" id="snext" aria-label="Next resort"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M6 3 L13 9 L6 15" fill="none" stroke="#073b4c" stroke-width="3" stroke-linecap="round"/></svg></button></div></div>
   <div class="shead"><span class="where">${esc(o.where)}</span><h2 id="stitle">${esc(o.name)}</h2>${starTag(o,1)}
   <p class="lede" style="margin-top:8px">${esc(o.vibe)}</p>${credits(o)}
-  <div class="row"><span class="pill ai2">All-inclusive</span>${o.gone?`<span class="pill over">Sold out for our dates, checked ${CHECKED}</span>`:`<span class="pill p">${money(o.pp)} each</span><span class="pill ${o.pp>BUDGET?"over":"o"}">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>`}${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
+  <div class="row"><span class="pill ai2">All-inclusive</span>${o.gone?`<span class="pill over">Not available for our 4 nights</span>`:`<span class="pill p">${money(o.pp)} each</span><span class="pill ${o.pp>BUDGET?"over":"o"}">${money(Math.abs(o.pp-BUDGET))} ${o.pp>BUDGET?"over":"under"} budget</span>`}${o.id===S.pick?'<span class="pill o">Our pick</span>':""}</div></div>
   <div class="stats">${o.stats.map(s=>`<div class="stat"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
   <div class="tabs" role="tablist">${TABS.map(t=>`<button class="tab" role="tab" type="button" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join("")}</div>
   <div class="tp" role="tabpanel">${tabBody(o)}</div>`;
- $("ourpick").textContent=o.gone?"Sold out":o.id===S.pick?"Our pick":"Pick this one";$("ourpick").disabled=!!o.gone;
+ $("ourpick").textContent=o.gone?"Not available":o.id===S.pick?"Our pick":"Pick this one";$("ourpick").disabled=!!o.gone;
 }
 function openSheet(id,fromHash){
  const o=R.find(r=>r.id===id);if(!o)return;
