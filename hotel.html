@@ -24,11 +24,14 @@ ol li:before{content:counter(s);width:44px;height:44px;border-radius:50%;backgro
 details{border-top:2px solid #f0e0bd}details:last-of-type{border-bottom:2px solid #f0e0bd}summary{font-size:20px;color:var(--sea);padding:16px 34px 16px 0;cursor:pointer;list-style:none;position:relative}summary::-webkit-details-marker{display:none}
 summary:after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;color:var(--coral)}details[open] summary:after{content:"\2212"}
 details div{padding:0 0 18px}details p{margin:0 0 10px}a{color:#08706b;font-weight:700}pre{white-space:pre-wrap;font:inherit;font-size:16px;background:#fff;border-radius:16px;padding:16px;margin:0}.foot{color:var(--soft);font-size:15px;margin-top:26px}
+.leg{margin:22px 0 8px}.fl{background:#fff;border-radius:18px;padding:16px 18px;margin:10px 0}.fl p{margin:2px 0;color:var(--soft);font-size:17px}.fl p b{color:var(--ink)}
+.fl .t{display:flex;align-items:center;gap:12px;margin:0 0 6px}.fl .t b{font:600 25px Fredoka,sans-serif;color:var(--sea);white-space:nowrap}.fl .t i{flex:1;border-top:3px dotted var(--lagoon)}
+.tag{display:inline-block;background:var(--sun);border-radius:99px;padding:2px 12px;font-weight:800;font-size:15px;margin-bottom:6px}.tag.b{background:#c9efe9}
 </style></head><body>
 <header class="hero"><div><h1>The boys' Punta Cana trip</h1><p>Barceló Bávaro Palace<br>March 23 to 27, 2027</p></div>
 <svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 Q50 0 100 18 T200 18 T300 18 T400 18 V34 H0Z" fill="#fff6e3"/></svg></header>
 <main>
-<div class="facts"><div><span class="big">4</span><span>nights</span></div><div><span class="big">4 + 2</span><span>boys + dads</span></div><div><span class="big">$1,190</span><span>each, to start</span></div></div>
+<div class="facts"><div><span class="big">4</span><span>nights</span></div><div><span class="big">4 + 2</span><span>boys + dads</span></div><div><span class="big">$1,190</span><span>each, with flights</span></div></div>
 
 <section class="stop"><h2>Don't pay yet</h2><p>The booking site says this hotel doesn't take student or spring break groups. We need the hotel to tell us in writing that we're okay.</p>
 <button type="button" id="cp">Copy the email to the hotel</button></section>
@@ -43,6 +46,16 @@ details div{padding:0 0 18px}details p{margin:0 0 10px}a{color:#08706b;font-weig
 <div class="price"><div><h3>Oceanfront rooms</h3><p>VIP lounge and wave pool, one stop going</p></div><span class="big">$1,482</span></div>
 <p>Flights, hotel, food, drinks and taxes are in there. Prices are from December 28 and can change.</p>
 
+<h2>Flights</h2>
+<p><b>Yes, flights are in the price, both ways.</b> All on American, from O'Hare.</p>
+<h3 class="leg">Going, Tuesday March 23</h3>
+<div class="fl"><div class="tag">Cheapest</div><p class="t"><b>6:59 AM</b><i></i><b>3:58 PM</b></p><p>One stop in New York (JFK), 1 hour 30 minutes</p><p>Flights 2180 and 3043. <b>Already in the $1,190.</b></p></div>
+<div class="fl"><div class="tag b">Easiest</div><p class="t"><b>8:45 AM</b><i></i><b>2:19 PM</b></p><p>Nonstop</p><p>Flight 2256. <b>About $230 more each.</b></p></div>
+<div class="fl"><div class="tag b">Sleep in</div><p class="t"><b>9:45 AM</b><i></i><b>3:22 PM</b></p><p>Nonstop</p><p>Flight 2613. <b>About $230 more each.</b></p></div>
+<h3 class="leg">Coming home, Saturday March 27</h3>
+<div class="fl"><p class="t"><b>1:16 PM</b><i></i><b>5:50 PM</b></p><p>Nonstop</p><p>Flight 1670. <b>In the price.</b></p></div>
+<p>Bags may cost extra, so check when booking. Times can change.</p>
+
 <h2>The plan</h2>
 <ul class="days">
 <li><span class="dt" style="background:#d93a4f"><b>Tue</b>23</span><div><h3>Beach and dinner</h3><p>We land around 4 PM.</p></div></li>
@@ -53,7 +66,6 @@ details div{padding:0 0 18px}details p{margin:0 0 10px}a{color:#08706b;font-weig
 </ul>
 
 <h2>Tap for more</h2>
-<details><summary>Flights</summary><div><p><b>Tuesday:</b> leave O'Hare 6:59 AM, stop in New York (JFK), land 3:58 PM. American 2180 and 3043.</p><p><b>Saturday:</b> leave 1:16 PM, land at O'Hare 5:50 PM, nonstop. American 1670.</p><p><b>Nonstop on Tuesday:</b> 8:45 or 9:45 AM, about $230 more each.</p></div></details>
 <details><summary>Rooms</summary><div><p>Two rooms, three people in each, with a dad in both.</p><p>We're asking for connecting rooms. The hotel doesn't promise them, so ask American by phone too, at least 15 days before the trip.</p></div></details>
 <details><summary>What costs extra</summary><div><p>Bags, American's booking fee and the ride from the airport.</p><p>$10 cash each for an entry tax the booking site lists.</p><p>Day trips, the spa, golf, bowling and the escape room. The wave pool too, unless we get the oceanfront rooms.</p></div></details>
 <details><summary>Deposit and canceling</summary><div><p>The deposit is $200 each and you don't get it back. The rest is due by <b>February 1</b>.</p><p>In the last 14 days, nothing is refunded. American sells a cancellation plan. Ask what it covers before paying.</p></div></details>
