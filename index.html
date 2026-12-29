@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spring break 2027</title>
-<meta name="claude:search" content="A tropical spring break trip planner for a group flying from Chicago. Tap each all-inclusive resort in Jamaica or Punta Cana to see its nightlife, bars, food, pools, flights and links to photos and video tours, shuffle who shares which hotel room with an animated room generator, and tick off the steps before booking. Bright illustrated sunset beach style.">
+<meta name="claude:search" content="Our spring break at Barceló Bávaro Palace in Punta Cana: hotel, rooms, flights, five days and a checklist.">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff7a59'/%3E%3Ccircle cx='32' cy='36' r='14' fill='%23ffd25a'/%3E%3Crect y='38' width='64' height='26' fill='%2300898c'/%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="Spring break 2027">
-<meta property="og:description" content="Pick the resort, shuffle the rooms, spray Shane.">
+<meta property="og:description" content="Barceló Bávaro Palace. Shuffle the rooms, spray Shane.">
 <meta property="og:image" content="https://loganholby-web.github.io/spring-break-2027/thumb.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -359,6 +359,7 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 .chgp{margin:8px 0 14px}.chgp .chg{font-size:14px}
 .ptab{width:100%;border-collapse:collapse;font-size:15px;margin:2px 0 0}.ptab th,.ptab td{text-align:left;padding:7px 8px 7px 0;border-bottom:2px solid var(--line)}.ptab th{font-size:13px;color:var(--soft)}.ptab td:first-child{color:var(--soft)}.ptab .now td{font-weight:700;color:inherit}
 .tiph{margin:18px 0 10px}
+.rnav,#ourpick,.pick .badge{display:none!important}.picks{grid-template-columns:minmax(0,560px)!important}
 </style>
 </head>
 <body>
@@ -407,9 +408,8 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <main>
 <section class="band" id="pick">
 <div class="wrap">
-<h2>Pick the spot</h2>
-<p class="lede"><b>We picked the Barceló Bávaro Palace.</b> It dropped to $1,190 each on Dec 28. One catch: the hotel has to say yes to our group before anyone pays. <a href="hotel.html">Open the full planner for parents</a>.</p>
-<p class="lede">Tap a resort to see the clubs, bars, food, pools, flights, photos and videos. All 11 are all-inclusive: food and drinks are in the price. Prices are from Dec 23 for our 6 (Barceló is from Dec 28): flights from O'Hare, 4 nights, taxes. The first 5 are near $2,000 each, the next 4 go up to about $2,400, and Moon Palace is new here at about $3,090. Royalton Splash has no rooms for our dates right now. The tick on each bar is the $2,000 budget.</p>
+<h2>Our resort</h2>
+<p class="lede">Barceló Bávaro Palace, all-inclusive. Tap it for photos, food, pools and flights. The hotel still has to okay our group before anyone pays. <a href="hotel.html">Parent page</a>.</p>
 <div class="picks" id="picks"></div>
 </div>
 </section>
@@ -518,12 +518,12 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <div class="prog"><i id="bar"></i></div>
 <p class="progtxt" id="progtxt"></p>
 <ul class="todo" id="todolist"></ul>
-<p class="fine">Ticks and room shuffles save on this phone only. Prices are what <a href="https://www.aavacations.com/">American Airlines Vacations</a> showed on Dec 23, 2026 (Barceló on Dec 28), checked for 6 people in 2 rooms (2 adults + 1 kid age 17, and 3 adults). Both rooms were for sale at each price, except Royalton Splash, which was not available for our 4 nights. The up and down marks compare the price per person with Dec 18, when we were 7. Some of the change is the group: a fourth person in a room used to pull the average down. They're "from" prices, don't include AA's booking fee, and can change any day. Resort details come from resort sites and travel listings; counts differ between listings. Riu Palace Bávaro was left off: Riu turns away high school and college spring breakers, even with a parent, and keeps the money.</p>
+<p class="fine">Ticks and room shuffles save on this phone only. The price is from <a href="https://www.aavacations.com/">American Airlines Vacations</a> on Dec 28, 2026, for 6 people in 2 rooms. It doesn't include their booking fee and can change any day.</p>
 </div>
 </section>
 </main>
 
-<footer class="band"><div class="wrap">Drinking age is 18 in Jamaica and the Dominican Republic. Nino gets an under-18 wristband, and clubs, casinos and bars check ages.</div></footer>
+<footer class="band"><div class="wrap">Drinking age is 18 in the Dominican Republic. Nino gets an under-18 wristband, and clubs, casinos and bars check ages.</div></footer>
 
 <div class="veil" id="veil"></div>
 <div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="stitle" aria-hidden="true">
@@ -535,162 +535,32 @@ footer.band{padding-block:24px;font-size:14px;color:var(--soft)}
 <script>
 {
 const BUDGET=2000;
-const JM={out:"Tue 5:14am O'Hare, change in Charlotte, land Montego Bay 11:35am (AA 2730 + 1589)",back:"Sat 1:52pm Montego Bay, change in Dallas, home O'Hare 10:00pm (AA 2388 + 1362)",ride:"About 1.5 hours by road from Montego Bay airport to Negril"};
 const DR={out:"Tue 5:00am O'Hare, change in Miami (1 hr 3 min stop), land Punta Cana 1:05pm (AA 2984 + 2387)",back:"Sat 4:58pm Punta Cana, nonstop, home O'Hare 9:29pm (AA 993)",ride:"Short ride from Punta Cana airport to the beach"};
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q+" resort tour");
 const tt=q=>"https://www.tiktok.com/search?q="+encodeURIComponent(q);
 const gi=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q);
 const R=[
-{id:"royalton",stars:4,name:"Royalton Negril",where:"Negril, Jamaica",pp:2103.62,total:12621.71,f:JM,was:2103.61,ns:450.54,nsOut:"Tue 9:20am O'Hare, nonstop, land Montego Bay 1:27pm (AA 975)",
- q:"Royalton Negril",site:"https://www.marriott.com/en-us/hotels/mbjrn-royalton-negril-an-autograph-collection-all-inclusive-resort/photos/",
- sc:{sky:["#ff5d7e","#ffc46b"],sea:["#1fb3b0","#0a6f7a"],bldg:"#f6ebde",sun:"#fff1a8",mode:"day",stage:1},
- chips:["Swim-up bar","Nightly shows","Seven Mile Beach"],
- stats:[["8","restaurants"],["6+","bars"],["Yes","swim-up bar"],["No","nightclub"]],
- vibe:"All ages, at the north end of Seven Mile Beach on Bloody Bay. Negril is Jamaica's beach-bar and sunset town. Still the top pick.",
- watch:"About $104 each over budget. Get the resort to confirm in writing that a family group with a dad in each room is fine.",
- party:[["hot","Live show on the main stage every night, different each night."],["","No nightclub found on site. Days are the pool and beach bars."],["hot","Negril's beach bars on Seven Mile Beach and sunset cliff jumping at Rick's Café are a taxi ride away."]],
- drinks:[["hot","All drinks included: domestic beer, cocktails and select international brands."],["","Bars: Lobby Bar, Martini Mix, Dips swim-up bar, Sands Beach Bar, SCORE Sports Bar, Reggae Bar & Grill."],["","Stocked minibar in the room and 24-hour room service."]],
- food:[["hot","About 8 restaurants, no reservations needed."],["","Zen: teppanyaki, chefs cook at your table."],["","Grazie (Italian) and Armadillo (Caribbean), plus a café and a snack bar."]],
- pool:[["hot","Pools with a swim-up bar and cabanas on the beach."],["","Snorkeling, kayaking and paddleboarding."],["","Tennis and a fitness center."]],
- note:"The Diamond Club beach bar is only for guests who pay for the Diamond Club upgrade."},
-{id:"occidental-punta-cana",stars:3,name:"Occidental Punta Cana",where:"Bávaro, Punta Cana",pp:1945.63,total:11673.78,f:DR,was:1804.43,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- exp:"https://www.expedia.com/Punta-Cana-Hotels-Occidental-Punta-Cana-All-Inclusive.h693601.Hotel-Information?chkin=2027-03-23&amp;chkout=2027-03-27&amp;rm1=a2:c17&amp;rm2=a3",
- tips:[["hot","Cheaper with nonstops if you book it in two parts: the 2 rooms were $3,081 on Expedia, and American nonstops both ways were $8,624 for 6 on Google Flights. That's about $1,951 each. AA's package with nonstops is about $2,108 each."],["","Those are the lowest fares, so bags and seats can cost extra. Two bookings also means two sets of cancel rules."]],
- q:"Occidental Punta Cana",site:"https://www.barcelo.com/en-us/occidental-punta-cana/",
- sc:{sky:["#2aa8e0","#c4ecff"],sea:["#22c3c0","#0a7c8a"],bldg:"#ffffff",sun:"#fff6c2",mode:"day",club:1},
- chips:["Nightclub","Swim-up bar","3 pools"],
- stats:[["11","places to eat"],["10","bars"],["3","pools"],["1","nightclub"]],
- vibe:"Big all-inclusive on Playa Cortecito in Bávaro. The price jumped the most since Dec 18.",
- watch:"Bring the Dominican Republic permission form for Nino, signed by his parents, since he's not with his own dad.",
- party:[["hot","Nightclub on site."],["hot","Nightly shows with a live band, then disco."],["","Music and drinks around the main pool by day. One guest review called it fun but not a full party resort."]],
- drinks:[["hot","About 10 bars, including a swim-up bar."],["","All drinks included. Some guests said the drink list was limited."]],
- food:[["hot","11 places to eat: 2 buffets, 7 specialty restaurants, 2 snack bars."]],
- pool:[["hot","3 outdoor pools set in gardens by the beach."],["","Kayaks and boogie boards, tennis, gym, spa."]]},
-{id:"occidental-caribe",stars:3,name:"Occidental Caribe",where:"Punta Cana",pp:1830.79,total:10984.72,f:DR,was:1814.55,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- q:"Occidental Caribe Punta Cana",site:"https://www.barcelo.com/en-us/occidental-caribe/",
- sc:{sky:["#1d3c6e","#ff8a5b"],sea:["#1a8fa0","#0a4f66"],bldg:"#efe2d2",sun:"#ffd25a",mode:"dusk",club:1,casino:1},
- chips:["Disco till late","Cheapest","Casino"],
- stats:[["7+","restaurants"],["8","bars"],["2+","pools"],["Yes","disco + casino"]],
- vibe:"Lively all-inclusive with a late disco, a casino and a beach bar that stays open until dawn. Cheapest of the picks now.",
- watch:"Says it won't take spring break groups without its OK, so book as family rooms and get it in writing. Travel company Sunwing lists a student rule here: ages 16 to 23 sign a behavior letter and leave a $200 cash deposit each. Nino needs the Dominican Republic permission form too.",
- party:[["hot","Disco open until the early hours."],["hot","Casino on site."],["hot","Beach bar open until dawn."]],
- drinks:[["hot","About 8 bars: two lobby bars, a sports bar with pool tables, the beach bar, and swim-up bars at the pools."]],
- food:[["hot","7 to 8 themed restaurants, including La Hacienda (Mexican)."]],
- pool:[["hot","2 to 3 pools, plus a kids pool with a slide."],["","Beachside trapeze, rock wall, kayaks, marina, spa, gym and game room."]]},
 {id:"barcelo",stars:4,name:"Barceló Bávaro Palace",where:"Bávaro, Punta Cana",pp:1190.12,total:7140.72,chk:"Dec 28",f:{...DR,out:"Tue 6:59am O'Hare, change in New York JFK (1 hr 30 min stop), land Punta Cana 3:58pm (AA 2180 + 3043)",back:"Sat 1:16pm Punta Cana, nonstop, home O'Hare 5:50pm (AA 1670)"},was:1883.92,ns:1381.20,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
  q:"Barcelo Bavaro Palace",site:"https://www.barcelo.com/en-us/barcelo-bavaro-palace/",
  sc:{sky:["#061a33","#1d4a7a"],sea:["#0f5a78","#062f45"],bldg:"#e9e2d6",sun:"#fff4d6",mode:"night",club:1,casino:1},
  chips:["2 nightclubs","Casino","Water park"],
  stats:[["7+","restaurants"],["14","bars"],["4","pools"],["2","nightclubs"]],
- vibe:"Huge beach resort with the most nightlife of all the picks: 2 nightclubs and a casino.",
+ vibe:"Huge beach resort with 2 nightclubs and a casino.",
  watch:"AA Vacations says no student or spring break groups are accepted here. Get the hotel's yes in writing before anyone pays. Nino needs the Dominican Republic permission form signed by his parents.",
  party:[["hot","2 nightclubs and a casino."],["hot","Bars inside the nightclub and the casino, plus a 24-hour sports bar."],["","Teen club for ages 13 to 17 on Tue, Thu and Sat, 10pm to 1am. The casino is open 3pm to 3am, 18 and up."]],
  drinks:[["hot","Up to 14 bars across the resort, depending on the listing."],["","All food and drinks included."]],
  food:[["hot","7 to 11 restaurants: Japanese, Italian, Mexican and more."],["","La Comedie (French) costs extra unless you book the Premium Level."]],
- pool:[["hot","4 pools: semi-Olympic, adults-only, kids, plus a water park with a slide."],["","Golf course, escape room and U-Spa."]]},
-{id:"catalonia",stars:4,name:"Catalonia Punta Cana",where:"Cabeza de Toro, Punta Cana",pp:1917.42,total:11504.52,f:DR,was:1960.9,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- q:"Catalonia Punta Cana",site:"https://www.cataloniahotels.com/en/hotel/catalonia-punta-cana",
- sc:{sky:["#ff9f43","#ffe08a"],sea:["#25b7b4","#0b7385"],bldg:"#fff4e6",sun:"#fffbe0",mode:"day",club:1,casino:1},
- chips:["Disco","Casino","Swim-up bar"],
- stats:[["8+","restaurants"],["7+","bars"],["Yes","swim-up bar"],["Yes","disco"]],
- vibe:"Beach all-inclusive with a disco and a casino. A little under budget.",
- watch:"About $83 each under budget. Listings mix up two Catalonia resorts, so confirm the details with the resort. Nino needs the permission form too.",
- party:[["hot","Disco and a casino on site."],["","Smaller than Barceló, with less going on at night."]],
- drinks:[["hot","5 bars, 2 beach bars, a pool bar and a swim-up bar."]],
- food:[["hot","8 to 9 restaurants: Mikado (Japanese), Toscana (Italian), Brettonne, Terrace Tapas & Lounge."],["","Plus a café and a snack bar."]],
- pool:[["hot","Pool, kids pool and a private beach."],["","Golf, spa, gym."]]},
-{id:"royalton-bavaro",stars:4,name:"Royalton Bávaro",where:"Bávaro, Punta Cana",pp:2122.47,total:12734.82,f:DR,was:2112.55,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- q:"Royalton Bavaro Resort",site:"https://www.royaltonresorts.com/resorts/bavaro",
- ride:"About 26 minutes by road from Punta Cana airport",
- sc:{sky:["#2aa8e0","#c4ecff"],sea:["#1fc0c8","#0a7c8a"],bldg:"#f6ebde",sun:"#fff1a8",mode:"day",stage:1},
- chips:["FlowRider surf wave","Lazy river","Cave swim-up bar"],
- stats:[["8","restaurants"],["9","bars"],["5","pools"],["Yes","FlowRider"]],
- vibe:"All ages, on Bávaro beach. A 1,200-foot lazy river and a FlowRider surf wave make the days fun. Nights are shows and bars.",
- watch:"No spring break age rule found. One guest per room must be 18+. Some bars and the spa are 18+. Nino needs the Dominican Republic permission form signed by his parents.",
- party:[["hot","Nightly shows, then Martini Mix until midnight."],["","No nightclub found on the resort's own site."],["","Sands Beach Bar open until 11pm."]],
- drinks:[["hot","All drinks included at about 9 bars."],["hot","Dips swim-up bar sits in a small cave on the lazy river."],["","Lobby Bar, Martini Mix, Chill Pool Bar, Sands Beach Bar and a drink truck."]],
- food:[["hot","8 restaurants, no reservations needed."],["","Rio Brazilian grill, Hunter Steakhouse, Zen teppanyaki, Grazie (Italian)."],["","Score Sports Bar, a pizza grill and Chef2Go for quick bites."]],
- pool:[["hot","5 pools, the lazy river and the FlowRider surf wave."],["","Beach on Bávaro with loungers and palms."],["","Gym, Royalton Fit classes and the Royal Spa."]],
- note:"The resort's tagline mentions a casino, but no casino is listed on its own pages. Treat it as no casino."},
-{id:"zel",stars:4.5,name:"Zel Punta Cana",where:"Bávaro, Punta Cana",pp:2147.86,total:12887.18,f:DR,was:2403.95,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- q:"Zel Punta Cana",site:"https://www.melia.com/en/hotels/dominican-republic/punta-cana/zel-punta-cana",
- ride:"Short ride from Punta Cana airport",
- sc:{sky:["#f7a35c","#fde2b8"],sea:["#2bb6c4","#0b7a88"],bldg:"#fbf7f0",sun:"#fff1c4",mode:"day"},
- chips:["Quiet and stylish","Beach club","Fun Republic access"],
- stats:[["7","restaurants"],["Yes","beach club"],["No","nightclub"],["Yes","pools"]],
- vibe:"Small, calm, design-style resort by Meliá on Bávaro beach. Good food and a beach club. Nightlife is borrowed from the bigger Meliá resorts nearby.",
- watch:"No spring break rule found and kids are allowed. Check-in age is 18. It's quiet, and one review said there is little for teens. Nino needs the Dominican Republic permission form signed by his parents.",
- party:[["hot","Free entry to Fun Republic, a night park with live shows, music and rides at the Meliá resorts nearby."],["","No nightclub on site."],["","Music is a big part of the resort, at the pool and the Parda beach club."]],
- drinks:[["hot","All drinks included."],["","Drinks at the Parda beach club, by the pool and at the restaurants."]],
- food:[["hot","About 7 places to eat."],["","Volqan, a grill restaurant, and Parda, a Mediterranean beach club on the sand."]],
- pool:[["hot","Palm-lined pools with Bali beds and palapas."],["","Use of the water park at Paradisus Grand Cana nearby."],["","HIIT and fitness classes, the AUA Spa, and an hour of free tennis at the Rafa Nadal Tennis Center on select dates."]],
- note:"Best for chilling, not partying. The fun for 17 to 18 year olds is mostly at the Meliá resorts next door."},
-{id:"royalton-pc",stars:4,name:"Royalton Punta Cana",where:"Arena Gorda, Punta Cana",pp:2248.18,total:13489.07,f:DR,was:2229.22,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- q:"Royalton Punta Cana Resort & Casino",site:"https://www.royaltonresorts.com/resorts/punta-cana-resort-casino",
- ride:"About 25 minutes by road from Punta Cana airport",
- sc:{sky:["#1d3c6e","#ff8a5b"],sea:["#1a9fb0","#0a5a70"],bldg:"#f3ece2",sun:"#ffd25a",mode:"dusk",club:1,casino:1},
- chips:["Disco 18+","Casino","Water park next door"],
- stats:[["11","restaurants"],["13","bars"],["1","disco"],["Yes","water park"]],
- vibe:"Big, busy resort on Arena Gorda beach. Has a late disco and a casino, and you can use the water park at Royalton Splash next door.",
- watch:"Hotels.com and Expedia list a spring break check-in age of 23, so each room should be checked in by a dad. The disco and casino are 18+, so Nino can't go in. Nino needs the Dominican Republic permission form signed by his parents.",
- party:[["hot","XS Disco, 11pm to 2am. Adults only, 18+."],["hot","Genesis Casino with slots and table games. Adults only."],["","Nightly shows in the theater."]],
- drinks:[["hot","All drinks included at about 13 bars."],["","Bars include the Lobby Bar, Martini Mix, Sands Beach Bar, Dips Pool Bar, and Social Bar and Bubbles Pool Bar at Splash next door."],["","Stocked minibar and 24-hour room service."]],
- food:[["hot","11 restaurants, including some at Royalton Splash next door."],["","Zen teppanyaki, Hunter Steakhouse, Grazie (Italian), Jade (Asian), Mexicana Cantina."],["","Score Sports Bar & Lounge for burgers and games."]],
- pool:[["hot","Pools and a swim-up bar, plus the big water park at Royalton Splash."],["","Beach on Arena Gorda with cabanas you can pay for."],["","Gym, tennis and the Royal Spa."]],
- note:"Royalton Splash and Royalton Punta Cana share some restaurants and bars, so check which side each one is on."},
-{id:"royalton-bw",stars:4,name:"Royalton Blue Waters",where:"Trelawny, near Montego Bay, Jamaica",pp:2381.96,total:14291.78,f:JM,was:2329.85,ns:450.54,nsOut:"Tue 9:20am O'Hare, nonstop, land Montego Bay 1:27pm (AA 975)",
- q:"Royalton Blue Waters Montego Bay",site:"https://www.royaltonresorts.com/resorts/blue-waters",
- ride:"About 35 to 40 minutes by road from Montego Bay airport",
- sc:{sky:["#ff5d7e","#ffc46b"],sea:["#1fb3b0","#0a6f7a"],bldg:"#f4f1ec",sun:"#fff1a8",mode:"day",stage:1},
- chips:["Infinity pool on the beach","Lazy river","Teen disco nights"],
- stats:[["9","restaurants"],["7","bars"],["Yes","swim-up bar"],["Yes","lazy river"]],
- vibe:"Newer family resort on a calm beach near Falmouth. Long infinity pool next to the sand, a lazy river and water slides.",
- watch:"No spring break age rule found. One guest per room must be 18+. Jamaica has no extra permission form like the Dominican Republic, but bring a signed letter from Nino's parents to be safe.",
- party:[["hot","Nightly shows on the outdoor stage."],["hot","Teen disco nights and a nightclub or DJ listed for the resort."],["","Martini Mix open until 1am."]],
- drinks:[["hot","All drinks included at about 7 bars."],["","Chills swim-up bar, Sands Beach Bar, Lobby Bar, Martini Mix."],["","Stocked minibar and room service."]],
- food:[["hot","9 restaurants on the resort's page."],["","Taj (Indian), Zen teppanyaki and sushi, Hunter Steakhouse, Grazie (Italian)."],["","Jerk Hut for Jamaican snacks and Score Sports Bar."]],
- pool:[["hot","Long infinity pool right on the beach."],["","Lazy river and a water park with slides."],["","Snorkeling, kayaks, gym and the Royal Spa."]],
- note:"The resort page says 9 restaurants but lists 8 by name plus a paid Chef's Table."},
-{id:"moon-palace",stars:4,name:"Moon Palace The Grand",where:"Macao, Punta Cana",pp:3089.59,total:18537.54,f:DR,fresh:1,ns:977.04,nsOut:"Tue 9:45am O'Hare, nonstop, land Punta Cana 3:22pm (AA 2613)",
- q:"Moon Palace The Grand Punta Cana",site:"https://thegrandpuntacana.moonpalace.com/",
- ride:"About 25 to 35 minutes by road from Punta Cana airport (17 miles)",
- sc:{sky:["#2aa8e0","#c4ecff"],sea:["#1fc0c8","#0a7c8a"],bldg:"#f3ece2",sun:"#fff1a8",mode:"day",club:1},
- chips:["Surf wave + slides","Bowling + arcade","New in 2026"],
- stats:[["16","restaurants"],["8","bars"],["9","pools"],["1","nightclub"]],
- vibe:"Huge new beach resort from the Moon Palace Cancun company. Opened June 2026. The most to do of all the picks, and the most expensive by far.",
- watch:"About $1,090 each over budget, or $6,538 for the group. It's open in March, but it was still being finished: Air Canada lists 3 restaurants, some bars, the courts and mini golf as opening by mid-January, and Expedia lists the casino as closed until Feb 28 (dates can change). Check-in age is 18. We found no spring break rule online, for or against, so get an OK in writing with a dad in each room. Nino needs the Dominican Republic permission form signed by his parents.",
- party:[["hot","Nightclub on site with live DJs."],["hot","Shows, live music and theme nights. The theater seats 1,200."],["","There's a pool day club for adults only. The resort's site says part of the club lineup is coming late 2026, so ask what's open."],["","For 17 and 18: Wired gaming lounge, a bowling alley and League's sports bar. The nightclub's age limit isn't posted, so ask. Nino should expect to be too young for it."]],
- drinks:[["hot","All drinks included at about 8 bars."],["","Lobby Bar Terrace, Jungle Pool Bar and League's sports bar."],["","24-hour room service is included."]],
- food:[["hot","16 specialty restaurants, plus buffets, cafés and snack bars."],["","Steakhouse, sushi, teppanyaki, Brazilian grill, Italian, Mexican, Greek, Indian and more."],["","JC Prime steakhouse, Fuego and Joe's Deck were still closed, due by mid-January 2027."],["","Book dinners early. A guest in June said only late tables were left."]],
- pool:[["hot","9 pools, water slides and a surf wave machine. Air Canada lists the wave as an extra cost."],["","The beach is a walk down a boardwalk through the mangroves. It faces the open Atlantic, so waves can be strong."],["","Gym, big spa, kayaks, paddleboards and a golf course (cart fee $90 a round)."]],
- exp:"https://www.expedia.com/Punta-Cana-Hotels-Moon-Palace-The-Grand-Punta-Cana-AI.h117134555.Hotel-Information?chkin=2027-03-23&amp;chkout=2027-03-27&amp;rm1=a2:c17&amp;rm2=a3",
- tips:[["hot","A bit cheaper in two parts: the 2 rooms were $9,610 on Expedia (member price, free account), and American nonstops both ways were $8,624 for 6 on Google Flights. That's about $3,039 each. AA's package with nonstops is about $3,252 each."],["","On the resort's own site the 2 rooms were $9,778 with no refunds, or $10,864 with free cancelling until 4 days before. That comes with a $250 resort credit and a free shared airport ride for 2 people per room."],["","The credit isn't cash. You pay a 16% service fee on what you use, only $82 of it can go to the spa, and it's for certain tours, golf and dinners."]],
- note:"The room at this price is the Grand Superior Deluxe Partial Ocean View, with a king or two queens. Ask for two queens."},
-{id:"royalton-splash",stars:3.5,name:"Royalton Splash Punta Cana",where:"Arena Gorda, Punta Cana",pp:2073.00,total:14510.98,f:DR,gone:1,
- q:"Royalton Splash Punta Cana",site:"https://www.royaltonresorts.com/resorts/splash-punta-cana-resort-spa",
- ride:"About 25 minutes by road from Punta Cana airport",
- sc:{sky:["#2aa8e0","#c4ecff"],sea:["#22c3c0","#0a7c8a"],bldg:"#ffffff",sun:"#fff6c2",mode:"day",casino:1},
- chips:["Big water park","Casino next door","Family resort"],
- stats:[["7","restaurants"],["5","bars"],["Yes","water park"],["Next door","disco + casino"]],
- vibe:"Not for sale for our dates on Dec 23. Family resort built around a big water park. You also get parts of Royalton Punta Cana next door.",
- watch:"Not available: AA Vacations, Expedia and the hotel's own site had no rooms here for Mar 23 to 27 on Dec 23. It did sell 7 nights (Mar 23 to 30), so it may have a longer minimum stay around Easter. The price above is the old one from Dec 18. Hotels.com and Expedia list a spring break check-in age of 20, so each room should be checked in by a dad. The disco and casino next door are 18+, so Nino can't go in. Nino needs the Dominican Republic permission form signed by his parents.",
- party:[["hot","Use of Genesis Casino at Royalton Punta Cana next door. Adults only."],["","Nightly shows. The XS Disco is at Royalton Punta Cana and is 18+."],["","Days are the water slides and pool bars."]],
- drinks:[["hot","All drinks included at about 5 bars, plus some bars next door."],["","Lobby Bar, Bellini Bar, Social Bar, Splash Pool Bar, Bubbles Pool Bar."],["","Stocked minibar and room service."]],
- food:[["hot","7 restaurants, plus some next door at Royalton Punta Cana."],["","Bella Cucina (Italian), Mexicana Cantina, Under the Sea, Score Sports Bar."],["","Selections buffet, Beans Café and Bites snack bar."]],
- pool:[["hot","The water park: tall slides, tube slides and splash pools."],["","Several pools with pool bars."],["","Beach is shared with Royalton Punta Cana."]],
- note:"Most guests are families with young kids. Some bars and restaurants are on the Royalton Punta Cana side."}
+ pool:[["hot","4 pools: semi-Olympic, adults-only, kids, plus a water park with a slide."],["","Golf course, escape room and U-Spa."]]}
 ];
 const DAYS={
-JM:[["Tue","Mar 23","Land at Montego Bay, ride to Negril, straight to the beach."],["Wed","Mar 24","Seven Mile Beach day. Water sports at the resort."],["Thu","Mar 25","Catamaran and snorkel trip off Negril."],["Fri","Mar 26","Sunset at the cliffs at Rick's Café. Cliff jumping for anyone brave."],["Sat","Mar 27","Pack, ride back to Montego Bay, 1:52pm flight home."]],
 DR:[["Tue","Mar 23","Land 3:58pm, check in, swim, first dinner."],["Wed","Mar 24","Catamaran day to Saona Island."],["Thu","Mar 25","Dune buggies and a cave swim. Nino rides along, drivers are 18+."],["Fri","Mar 26","Good Friday: resort day. Volleyball, wave pool, mini golf, boys against dads."],["Sat","Mar 27","One last swim, 1:16pm nonstop home."]]
 };
 const TODO=[
-["agree","Everyone agrees on the resort","Open each one above and hit “Pick this one”."],
-["call","Resort OKs the group in writing","A dad in each room, three 18-year-olds and one 17-year-old."],
+["agree","Everyone agrees on the resort","Barceló Bávaro Palace. Tick it."],
+["call","Hotel okays our group in writing","Christian's dad emails them. The email is on the parent page."],
 ["pass","Every passport good through the trip","Check the dates now. Renewals take weeks."],
 ["letter","Nino's parents sign an OK letter","He's not traveling with his own dad. Punta Cana resorts also want their own form."],
-["who","Pick which dad books","One booking for all 6, so you're on the same flights."],
-["money","Everyone sends their share","Amount per person is on the resort page."],
+["money","Everyone sends Christian's dad their share","Only after the hotel says yes."],
 ["book","Book on aavacations.com","Names exactly as on passports. Rooms as the shuffle shows."],
 ["ins","Buy travel insurance","Spring break prices don't come back down."]
 ];
@@ -748,30 +618,8 @@ function scene(o,small){
  return g+"</svg>";
 }
 
-const SRC={royalton:["Royalton Resorts","https://www.royaltonresorts.com/resorts/negril/gallery"],
-"occidental-punta-cana":["Barceló Hotel Group","https://www.barcelo.com/en-us/occidental-punta-cana/galleries/"],
-"occidental-caribe":["Barceló Hotel Group","https://www.barcelo.com/en-us/occidental-caribe/galleries/"],
-barcelo:["Barceló Hotel Group","https://www.barcelo.com/en-us/barcelo-bavaro-palace/galleries/"],
-catalonia:["Catalonia Hotels","https://www.cataloniahotels.com/en/hotel/catalonia-punta-cana"],
-"royalton-pc":["Royalton Resorts","https://www.royaltonresorts.com/resorts/punta-cana-resort-casino/gallery"],
-"royalton-bavaro":["Royalton Resorts","https://www.royaltonresorts.com/resorts/bavaro/gallery"],
-"royalton-splash":["Royalton Resorts","https://www.royaltonresorts.com/resorts/splash-punta-cana-resort-spa/gallery"],
-"royalton-bw":["Royalton Resorts","https://www.royaltonresorts.com/resorts/blue-waters/gallery"],
-"zel":["Meliá","https://www.melia.com/en/hotels/dominican-republic/punta-cana/zel-punta-cana/gallery"],
-"moon-palace":["Moon Palace","https://thegrandpuntacana.moonpalace.com/"]};
-const PH={
-royalton:[["roy-1","The whole resort on Bloody Bay"],["roy-2","Main pool"],["roy-3","Sands beach bar"],["roy-4","The beach"],["roy-5","Nights at the bar"],["roy-6","Ocean-view suite"]],
-"occidental-punta-cana":[["opc-1","The resort on Bávaro Beach"],["opc-2","Main pool at sunset"],["opc-3","The pools lit up at night"],["opc-4","Sunrise on the beach"],["opc-5","The disco"],["opc-6","Nightly shows"]],
-"occidental-caribe":[["occ-1","The resort from above"],["occ-2","Pool with a palapa bar"],["occ-3","The beach"],["occ-4","The long pool"],["occ-5","Beach volleyball"],["occ-6","The theater"]],
-barcelo:[["bar-1","The resort on the beach"],["bar-2","Pool with a palapa bar"],["bar-3","The long pool"],["bar-4","Drinks in the pool"],["bar-5","The casino"],["bar-6","The beach"]],
-catalonia:[["cat-1","Main pool by the sea"],["cat-2","The pool from above"],["cat-3","Swim-up pools"],["cat-4","The beach from above"],["cat-5","Pool with palm islands"],["cat-6","Beach lounge"]],
-"royalton-pc":[["rpc-1","Main pool at sunset"],["rpc-2","The resort from above"],["rpc-3","Beach walk under the palms"],["rpc-4","Genesis Casino"],["rpc-5","The theater"],["rpc-6","Martini Mix bar"]],
-"royalton-bavaro":[["rbv-1","The resort from above"],["rbv-2","Long infinity pool"],["rbv-3","FlowRider surf wave"],["rbv-4","FlowRider and lazy river"],["rbv-5","Cave swim-up bar"],["rbv-6","Sports bar with pool tables"]],
-"royalton-splash":[["rsp-1","The water park"],["rsp-2","The resort from above"],["rsp-3","Water slides"],["rsp-4","Bubbles pool bar"],["rsp-5","Bellini Bar"],["rsp-6","Lobby bar at night"]],
-"royalton-bw":[["rbw-1","Beach and resort from above"],["rbw-2","Lazy river and slides"],["rbw-3","Infinity pool by the beach"],["rbw-4","Chills swim-up bar"],["rbw-5","Main pool and beach"],["rbw-6","Martini Mix bar"]],
-"zel":[["zel-1","Pool under the palms"],["zel-2","Pool with Bali beds"],["zel-3","Parda beach club"],["zel-4","The beach"],["zel-5","Live show"],["zel-6","Terrace over the pool"]],
-"moon-palace":[["mpc-1","Pools and one of the two towers"],["mpc-2","The beach and the boardwalk path"],["mpc-3","Surf wave machine"],["mpc-4","Boardwalk to the beach"],["mpc-5","Lobby bar"],["mpc-6","Ocean-view room"]]
-};
+const SRC={barcelo:["Barceló Hotel Group","https://www.barcelo.com/en-us/barcelo-bavaro-palace/galleries/"]};
+const PH={barcelo:[["bar-1","The resort on the beach"],["bar-2","Pool with a palapa bar"],["bar-3","The long pool"],["bar-4","Drinks in the pool"],["bar-5","The casino"],["bar-6","The beach"]]};
 const phs=o=>(PH[o.id]||[]).map(a=>({f:"photos/"+a[0]+".jpg",cap:a[1]}));
 const cover=o=>{const p=phs(o)[0];return p?`<img src="${p.f}" alt="${esc(p.cap)}" loading="lazy">`:scene(o,1)};
 function gal(o){const ps=phs(o);if(!ps.length)return scene(o,0);
@@ -802,7 +650,7 @@ const van='<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#00898c
 const playI='<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="#fff" opacity=".25"/><path d="M32 26 L56 40 L32 54Z" fill="#fff"/></svg>';
 const camI='<svg viewBox="0 0 80 80"><rect x="12" y="24" width="56" height="38" rx="8" fill="#fff" opacity=".3"/><circle cx="40" cy="43" r="12" fill="none" stroke="#fff" stroke-width="5"/><rect x="28" y="16" width="20" height="10" rx="3" fill="#fff" opacity=".5"/></svg>';
 const noteI='<svg viewBox="0 0 80 80"><path d="M46 14 L46 50 A10 10 0 1 1 38 40 L38 14 Z" fill="#fff" opacity=".85"/><path d="M46 14 Q58 18 62 30" fill="none" stroke="#fff" stroke-width="5"/></svg>';
-const WAS7={royalton:14725.30,"occidental-punta-cana":12630.99,"occidental-caribe":12701.82,barcelo:13187.41,catalonia:13726.28,"royalton-splash":14510.98,"royalton-bavaro":14787.87,"royalton-pc":15604.56,"royalton-bw":16308.97,zel:16827.63};
+const WAS7={barcelo:13187.41};
 const OVERNIGHT=["","Flying home overnight takes about $376 each off the AA price. The catch: a 10 hour 40 minute night stop at Miami airport, home Sunday 8:10am (AA 2189 + 1188)."];
 const TABS=[["party","Party"],["drinks","Drinks"],["food","Food"],["pool","Pool & beach"],["trip","Flights & price"],["media","Photos & videos"]];
 let cur=null,tab="party",lastFocus=null;
@@ -1038,8 +886,8 @@ $("scopy").addEventListener("click",async()=>{const t=`I sprayed Shane ${S.sn} t
 
 /* days + todo */
 function renderDays(){
- const o=R.find(r=>r.id===S.pick)||R[0],k=o.f===JM?"JM":"DR";
- $("dayslede").textContent=`Ideas for ${o.where}, based on our pick: ${o.name}.`;
+ const o=R.find(r=>r.id===S.pick)||R[0],k="DR";
+ $("dayslede").textContent=`Ideas for ${o.where} while we're at ${o.name}.`;
  $("daylist").innerHTML=DAYS[k].map(d=>`<div class="day"><div class="d">${d[0]}</div><div class="dt">${d[1]}</div><p>${esc(d[2])}</p></div>`).join("");
 }
 function prog(){const d=TODO.filter(t=>S.done[t[0]]).length;$("bar").style.width=(d/TODO.length*100)+"%";$("progtxt").textContent=d===TODO.length?"All done. Pack your bags.":`${d} of ${TODO.length} done`}
